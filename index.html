@@ -150,7 +150,7 @@ function paintProductDetail(product){
  detailCurrentProduct=product;detailSelectedVariant=null;detailFailed=false;
  document.querySelector("#detail-title").textContent=product.title;
  document.querySelector("#detail-rubro").textContent=product.category+(product.subcategory?" - "+product.subcategory:"");
- document.querySelector("#detail-copy").textContent=product.description||"Consult? disponibilidad y eleg? la opci?n que prefieras.";
+ document.querySelector("#detail-copy").textContent=product.description||"Consultá disponibilidad y elegí la opción que prefieras.";
  document.querySelector("#detail-mayorista").textContent=money(product.wholesalePrice);
  document.querySelector("#detail-minorista").textContent=money(product.retailPrice);
  document.querySelector("#detail-sku").textContent=product.sku;
@@ -160,7 +160,7 @@ function paintProductDetail(product){
  detailPhoto.innerHTML=images.length>1?'<div class="detail-photo-gallery">'+images.map((image,index)=>'<button type="button" class="'+(index===0?"active":"")+'" data-detail-image="'+escapeHtml(image)+'" style="background-image:url(\''+escapeHtml(image)+'\')" aria-label="Ver foto '+(index+1)+'"></button>').join("")+'</div>':"";
  const variants=IthielVariants.list(product),wrap=document.querySelector("#detail-variants"),note=document.querySelector("#detail-variant-note");
  wrap.hidden=!IthielVariants.requires(product);
- note.textContent=!product.detailsLoaded?"Cargando variantes?":variants.length?"Eleg? un color, talle o modelo.":"No hay variantes disponibles.";
+ note.textContent=!product.detailsLoaded?"Cargando variantes…":variants.length?"Elegí un color, talle o modelo.":"No hay variantes disponibles.";
  IthielVariants.render(document.querySelector("#detail-options"),variants,null);
  detailAdd.dataset.productId=product.id;document.querySelector("[data-consult-product]").dataset.productId=product.id;
  refreshDetailAction();
@@ -174,8 +174,8 @@ async function openProductDetail(product){
   const response=await fetch(CATALOG_URL+"?productId="+encodeURIComponent(product.id),{cache:"no-store"});
   if(!response.ok)throw new Error("No se pudo cargar el detalle.");
   const payload=await response.json();
-  if(!payload.product||String(payload.product.id)!==String(product.id))throw new Error("Detalle inv?lido.");
-  const detailed=normalizeProduct(payload.product,0);
+  if(!payload.product||String(payload.product.id)!==String(product.id))throw new Error("Detalle inválido.");
+  const detailed={...normalizeProduct(payload.product,0),detailsLoaded:true};
   const index=allProducts.findIndex(item=>item.id===product.id);
   if(index>=0)allProducts[index]=detailed;else allProducts.push(detailed);
   if(requestId===detailRequestVersion&&detailModal.classList.contains("open"))paintProductDetail(detailed);
@@ -183,7 +183,7 @@ async function openProductDetail(product){
   console.error(error);
   if(requestId===detailRequestVersion&&detailModal.classList.contains("open")){
    detailFailed=true;const wrap=document.querySelector("#detail-variants");wrap.hidden=false;
-   document.querySelector("#detail-variant-note").textContent="No pudimos cargar las opciones. Reintent? antes de agregar.";
+   document.querySelector("#detail-variant-note").textContent="No pudimos cargar las opciones. Reintentá antes de agregar.";
    refreshDetailAction();
   }
  }
@@ -313,3 +313,5 @@ async function renderAccessNav(session){
 }
 supabase.auth.getSession().then(({data:{session}})=>renderAccessNav(session));
 supabase.auth.onAuthStateChange((_event,session)=>renderAccessNav(session));</script><script id="catalog-offset-fix">document.querySelector('a[href="#bazar"]')?.addEventListener("click",event=>{event.preventDefault();window.setTimeout(()=>{const target=document.querySelector("#bazar .catalogs");if(!target)return;if(window.innerWidth<760)window.scrollTo({top:Math.max(0,target.offsetTop-18),behavior:"smooth"});else target.scrollIntoView({behavior:"smooth",block:"center"})},700)});</script><script type="module" src="scripts/popup-register.js?v=20260802-authfix"></script><script type="module" src="scripts/popup-login.js?v=20260802-authfix"></script></body></html>
+
+[executed on device: RECOPC (159032ab-61dd-4cfd-804b-0759fc95d59e)]
