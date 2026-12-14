@@ -1,0 +1,15 @@
+const assert = require("node:assert/strict");
+const v = require("../scripts/catalog-variants.js");
+const red={id:"red",color:"Rojo",size:"M",available:true};
+const black={id:"black",color:"Negro",available:false};
+const p={hasVariants:true,detailsLoaded:true,variants:[red,black],stock:5};
+assert.equal(v.label(red),"Rojo ? M");
+assert.equal(v.purchaseState({...p,detailsLoaded:false},null).disabled,true);
+assert.equal(v.purchaseState(p,null).disabled,true);
+assert.equal(v.purchaseState(p,black).disabled,true);
+assert.equal(v.purchaseState(p,red).disabled,false);
+assert.equal(v.purchaseState({...p,variants:[black]},null).disabled,true);
+assert.equal(v.purchaseState({detailsLoaded:true,stock:0},null).disabled,true);
+assert.equal(v.purchaseState({detailsLoaded:true,stock:2},null).disabled,false);
+assert.equal(v.purchaseState(p,null,true).retry,true);
+console.log("PASS: 9 variant-state checks");

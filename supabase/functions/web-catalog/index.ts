@@ -23,15 +23,19 @@ function relationName(value: unknown) {
 }
 
 function json(request: Request, body: unknown, status = 200) {
-  return Response.json(body, { status, headers: { ...corsHeaders(request), "Cache-Control": "public, max-age=60, s-maxage=120" } });
+  return Response.json(body, { status, headers: { ...corsHeaders(request), "Cache-Control": status === 200 ? "public, max-age=30, s-maxage=60" : "no-store" } });
 }
 
 function normalizeProduct(product: Record<string, any>, detailed = false, productsWithVariants = new Set<string>()) {
   const images = [...(product.product_images ?? [])].sort((a, b) => Number(a.position) - Number(b.position));
   const variants = (product.product_variants ?? []).filter((variant: Record<string, any>) => variant.active).map((variant: Record<string, any>) => ({
     id: variant.id,
+    sku: variant.sku,
     color: variant.color,
     size: variant.size,
+    retailPrice: variant.retail_price ?? product.retail_price,
+    wholesalePrice: variant.wholesale_price ?? product.wholesale_price,
+    image: variant.image_url ?? null,
     available: Number(variant.stock) > 0,
     ...(detailed ? { imageIndex: images.findIndex((image) => image.image_url === variant.image_url) } : {}),
   }));
@@ -62,7 +66,7 @@ Deno.serve(async (request) => {
     const productId = new URL(request.url).searchParams.get("productId")?.trim();
     if (productId) {
       const { data: product, error } = await db.from("products")
-        .select("id,sku,name,description,retail_price,wholesale_price,stock,status,categories(name),subcategories(name),product_images(image_url,position),product_variants(id,color,size,stock,active,image_url)")
+        .select("id,sku,name,description,retail_price,wholesale_price,stock,status,categories(name),subcategories(name),product_images(image_url,position),product_variants(id,sku,color,size,stock,retail_price,wholesale_price,active,image_url)")
         .eq("id", productId)
         .eq("status", "published")
         .is("deleted_at", null)
@@ -101,7 +105,7 @@ Deno.serve(async (request) => {
       .select("id,sku,name,description,retail_price,wholesale_price,stock,status,created_at,categories(name),subcategories(name),product_images(image_url,position)")
       .eq("status", "published")
       .is("deleted_at", null)
-      .order("created_at", { ascending: false })
+      .order("created_at", { ascending: false }).order("id", { ascending: false })
       .range(offset, offset + limit - 1);
     if (categoryId) productsQuery = productsQuery.eq("category_id", categoryId);
     if (subcategoryId) productsQuery = productsQuery.eq("subcategory_id", subcategoryId);
