@@ -396,9 +396,52 @@ async function saveProductVariants(productId: string, variants: unknown[], price
   }
 }
 
+function catalogIdentity(name: string) {
+  return name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+}
+
+async function checkProductDuplicate(id: string, values: ReturnType<typeof productValues>) {
+  if (id) {
+    const { data: previous, error } = await adminDb.from("products").select("name,category_id,deleted_at").eq("id", id).maybeSingle();
+    if (error) throw error;
+    if (!previous || previous.deleted_at) throw new ClientError("El producto no existe o está en la papelera.");
+    if (catalogIdentity(previous.name) === catalogIdentity(values.name) && previous.category_id === values.category_id) return;
+  }
+  const key = catalogIdentity(values.name);
+  for (let offset = 0; ; offset += 500) {
+    const { data, error } = await adminDb.from("products").select("id,name,sku").eq("category_id", values.category_id).is("deleted_at", null).neq("status","archived").order("id").range(offset, offset + 499);
+    if (error) throw error;
+    const match = (data ?? []).find(p => p.id !== id && catalogIdentity(p.name) === key);
+    if (match) throw new ClientError("Ya existe un producto con ese nombre (" + match.sku + "). Editá el existente o diferenciá el nombre por presentación, tamaño o modelo.");
+    if ((data ?? []).length < 500) break;
+  }
+}
+
+async function imageHash(bytes: Uint8Array) {
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function findIdenticalProductImage(productId: string, bytes: Uint8Array) {
+  const prefix = SUPABASE_URL.replace(/\/$/, "") + "/storage/v1/object/public/product-images/";
+  const { data: images, error } = await adminDb.from("product_images").select("image_url").eq("product_id", productId).order("position");
+  if (error) throw error;
+  const expected = await imageHash(bytes);
+  for (const image of images ?? []) {
+    if (!image.image_url.startsWith(prefix)) continue;
+    const path = image.image_url.slice(prefix.length);
+    if (!path || path.includes("..")) continue;
+    const { data, error: downloadError } = await adminDb.storage.from("product-images").download(path);
+    if (downloadError || !data) continue;
+    if (await imageHash(new Uint8Array(await data.arrayBuffer())) === expected) return image.image_url;
+  }
+  return null;
+}
+
 async function saveProduct(body: Record<string, unknown>) {
   const id = String(body.id ?? "");
   const values = productValues(body);
+  await checkProductDuplicate(id, values);
   const variants = Array.isArray(body.variants) ? body.variants : null;
   if (variants?.length) values.stock = variants.reduce((total, variant) => total + Number((variant as Record<string, unknown>)?.stock ?? 0), 0);
   if (id) {
@@ -422,6 +465,11 @@ async function uploadProductImage(body: Record<string, unknown>) {
   if (!match) throw new Error("Elegí una imagen JPG, PNG o WEBP.");
   const bytes = Uint8Array.from(atob(match[2]), (char) => char.charCodeAt(0));
   if (bytes.byteLength > 4_000_000) throw new Error("La foto pesa demasiado. Usá una de hasta 4 MB.");
+  const { data: product, error: productError } = await adminDb.from("products").select("id").eq("id", productId).is("deleted_at", null).maybeSingle();
+  if (productError) throw productError;
+  if (!product) throw new ClientError("El producto no existe o está en la papelera.");
+  const identical = await findIdenticalProductImage(productId, bytes);
+  if (identical) return { url: identical, duplicate: true };
   const extension = match[1] === "image/png" ? "png" : match[1] === "image/webp" ? "webp" : "jpg";
   const path = `admin/${productId}/${crypto.randomUUID()}.${extension}`;
   const { error: uploadError } = await adminDb.storage.from("product-images").upload(path, bytes, {
