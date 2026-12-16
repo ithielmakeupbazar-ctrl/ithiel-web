@@ -32,5 +32,3 @@ assert.equal(container.children[0].children[1].textContent,"Rojo · M");
 assert.equal(container.children[1].disabled,true);
 assert.equal(container.children[1].children[0].textContent,"Negro");
 console.log("PASS: 19 variant-state, rendering and detail-flow checks");
-
-[executed on device: RECOPC (159032ab-61dd-4cfd-804b-0759fc95d59e)]

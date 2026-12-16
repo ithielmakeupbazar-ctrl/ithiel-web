@@ -44,5 +44,3 @@
   if(typeof module !== "undefined") module.exports = api;
   else root.IthielVariants = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);
-
-[executed on device: RECOPC (159032ab-61dd-4cfd-804b-0759fc95d59e)]
