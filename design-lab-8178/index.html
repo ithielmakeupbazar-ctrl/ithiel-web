@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ITHIEL · Índice de diseños</title>
+<meta name="description" content="Índice visual de componentes, prototipos y mejoras planificadas para la tienda Ithiel.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#780a38;--rose:#c75d82;--pink:#f7e8ee;--paper:#fffafb;--ink:#351522;--muted:#8e6c7a;--line:#ecd8e0;--surface:#fff;--green:#28765d;--amber:#9b6926;--shadow:0 12px 34px rgba(73,9,39,.09)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 8% 0%,#fff0f5 0,transparent 34%),var(--paper);color:var(--ink);font-family:"DM Sans",Arial,sans-serif}
+a{color:inherit}.topbar{height:34px;background:var(--wine);color:#fff;display:flex;align-items:center;justify-content:center;gap:25px;font-size:10px;font-weight:700;letter-spacing:.08em}
+.topbar span{display:flex;align-items:center;gap:7px}.topbar i{width:5px;height:5px;border-radius:50%;background:#f4b6cb}
+header{width:min(1380px,calc(100% - 56px));margin:auto;padding:21px 0 15px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--wine)}.brand img{width:35px;height:35px;object-fit:contain}.brand b{font:400 31px/.9 "DM Serif Display",Georgia,serif;letter-spacing:.09em}.brand small{display:block;margin-top:5px;font-size:8px;letter-spacing:.17em;color:var(--muted)}
+.head-actions{display:flex;gap:9px;align-items:center}.head-link,.theme-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);text-decoration:none;color:var(--ink);font-size:11px;font-weight:700;cursor:pointer}.head-link.primary{background:var(--wine);border-color:var(--wine);color:#fff}.head-link svg,.theme-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+main{width:min(1380px,calc(100% - 56px));margin:auto;padding:24px 0 76px}
+.hero{position:relative;overflow:hidden;padding:39px 40px 34px;border-radius:23px;background:linear-gradient(115deg,#6e0a35,#9f1b50 58%,#c65b80);color:#fff;box-shadow:0 18px 44px rgba(82,8,42,.16)}
+.hero:after{content:"";position:absolute;right:-70px;top:-155px;width:420px;height:420px;border:1px solid #ffffff38;border-radius:46% 54% 50% 50%;box-shadow:0 0 0 35px #ffffff0b,0 0 0 70px #ffffff08;transform:rotate(28deg);pointer-events:none}
+.kicker{font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;opacity:.82}
+h1{font:400 clamp(34px,4.4vw,54px)/1.02 "DM Serif Display",Georgia,serif;margin:11px 0 10px;max-width:680px}
+.hero p{max-width:690px;margin:0;color:#ffeaf1;font-size:13px;line-height:1.65}
+.hero-bottom{position:relative;z-index:1;display:flex;gap:9px;flex-wrap:wrap;margin-top:23px}
+.hero-chip{padding:8px 11px;border:1px solid #ffffff45;border-radius:999px;background:#ffffff13;font-size:10px;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:17px 0 26px}
+.stat{display:flex;align-items:center;gap:12px;padding:15px 17px;border:1px solid var(--line);border-radius:15px;background:var(--surface);box-shadow:0 5px 18px #680d3510}
+.stat-icon{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#faedf2;color:var(--wine);font-size:17px}
+.stat strong{display:block;font-size:19px;line-height:1.1}.stat small{display:block;margin-top:4px;color:var(--muted);font-size:10px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:31px 0 13px}
+.section-head h2{margin:0;font:400 27px "DM Serif Display",Georgia,serif;color:var(--wine)}
+.section-head p{margin:4px 0 0;color:var(--muted);font-size:11px}
+.count-label{color:var(--muted);font-size:10px;font-weight:700;white-space:nowrap}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px;border:1px solid var(--line);border-radius:15px;background:var(--surface);box-shadow:0 5px 18px #680d3508}
+.filters{display:flex;gap:6px;flex-wrap:wrap}.filter{border:1px solid transparent;border-radius:999px;padding:8px 12px;background:#faf2f5;color:#795264;font:700 10px "DM Sans",sans-serif;cursor:pointer}.filter.active{background:var(--wine);color:#fff}
+.search{display:flex;align-items:center;gap:8px;min-width:min(250px,100%);padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--paper)}.search svg{width:15px;height:15px;stroke:var(--muted);fill:none;stroke-width:1.8}.search input{width:100%;padding:10px 0;border:0;outline:0;background:transparent;color:var(--ink);font:500 11px "DM Sans",sans-serif}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:15px}
+.card{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:17px;background:var(--surface);box-shadow:0 8px 22px #680d350b;transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#d9a9ba}
+.card[hidden]{display:none}
+.preview{height:142px;position:relative;overflow:hidden;background:linear-gradient(135deg,#f9eaf0,#f0d8e2);padding:16px;display:flex;align-items:center;justify-content:center}
+.preview:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 45%,#ffffff30);pointer-events:none}
+.preview img{width:100%;height:100%;object-fit:cover;border-radius:9px}
+.preview.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:13px}
+.preview.categories img{min-width:0;border-radius:7px}
+.mock-window{width:88%;height:94px;padding:10px;border:1px solid #ffffffa0;border-radius:11px;background:#ffffffdf;box-shadow:0 8px 18px #4b17301a;display:flex;flex-direction:column;gap:8px}
+.mock-top{display:flex;justify-content:space-between;align-items:center}.mock-logo{width:42px;height:7px;border-radius:5px;background:var(--wine)}.mock-links{display:flex;gap:5px}.mock-links i{width:22px;height:4px;border-radius:5px;background:#d7a7b9}.mock-line{height:5px;border-radius:5px;background:#ead6df}.mock-line.short{width:48%}.mock-line.mid{width:72%}.mock-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;flex:1}.mock-cards i{border-radius:6px;background:linear-gradient(145deg,#d68aa5,#7d1646)}
+.mock-product{width:88%;height:103px;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:9px;border:1px solid #ffffffaa;border-radius:11px;background:#ffffffdf;box-shadow:0 8px 18px #4b17301a}
+.mock-photo{border-radius:7px;background:linear-gradient(135deg,#c77a95,#f1d4df 55%,#7d1646)}
+.mock-info{display:flex;flex-direction:column;gap:6px;padding-top:3px}.mock-info i{height:5px;border-radius:5px;background:#e4cbd5}.mock-info i:nth-child(2){width:65%}.mock-info b{height:13px;width:55%;border-radius:5px;background:var(--wine);margin-top:auto}
+.mock-chips{display:flex;gap:5px}.mock-chips i{width:23px;height:17px;border-radius:6px;border:1px solid #d6a5b7;background:#fff}
+.mock-cart{width:77%;padding:12px;border-radius:12px;background:#fff;box-shadow:0 8px 22px #4b17301b}.mock-cart strong{display:block;font:17px "DM Serif Display",serif;color:var(--wine);margin-bottom:8px}.mock-cart i{display:block;height:6px;margin:6px 0;border-radius:6px;background:#ead6df}.mock-cart b{display:block;height:19px;margin-top:10px;border-radius:6px;background:var(--wine)}
+.preview-tag{position:absolute;left:13px;top:12px;z-index:1;padding:5px 8px;border-radius:999px;background:#ffffffd9;color:var(--wine);font-size:8px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.card-body{padding:15px 16px 16px}.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.group{font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--rose)}
+.status{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border-radius:999px;font-size:8px;font-weight:800;white-space:nowrap}
+.status.ready{background:#e9f5ef;color:var(--green)}.status.planned{background:#fbf1df;color:var(--amber)}
+.card h3{margin:10px 0 6px;font:400 22px "DM Serif Display",Georgia,serif;color:var(--wine)}
+.card p{min-height:39px;margin:0;color:var(--muted);font-size:11px;line-height:1.55}
+.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:13px;padding-top:12px;border-top:1px solid #f1e3e9}
+.tags{display:flex;gap:5px;flex-wrap:wrap}.tags span{padding:5px 7px;border-radius:6px;background:#fbf3f6;color:#886273;font-size:8px;font-weight:700}
+.open-demo{display:inline-flex;align-items:center;gap:6px;color:var(--wine);text-decoration:none;font-size:10px;font-weight:800;white-space:nowrap}.open-demo svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.queued{color:#9b7a88;font-size:9px;font-weight:700;white-space:nowrap}
+.workflow{margin-top:31px;padding:22px;border:1px solid var(--line);border-radius:17px;background:#fff5f8}
+.workflow h2{margin:0 0 14px;font:400 25px "DM Serif Display",Georgia,serif;color:var(--wine)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.step{padding:13px;border-radius:12px;background:#fff}.step b{display:block;color:var(--wine);font-size:11px}.step span{display:block;margin-top:5px;color:var(--muted);font-size:10px;line-height:1.45}
+footer{display:flex;justify-content:space-between;gap:12px;margin-top:27px;padding:17px 2px;border-top:1px solid var(--line);color:var(--muted);font-size:10px}
+.empty{display:none;padding:25px;text-align:center;color:var(--muted);font-size:12px}
+#lab[data-theme="dark"]{--paper:#211720;--ink:#f8eaf0;--muted:#cbaab8;--line:#513342;--surface:#2d2029;background:radial-gradient(ellipse at 10% 0%,#482638 0,transparent 40%),#211720;color:var(--ink)}
+#lab[data-theme="dark"] .toolbar,#lab[data-theme="dark"] .stat,#lab[data-theme="dark"] .card,#lab[data-theme="dark"] .step{background:var(--surface)}
+#lab[data-theme="dark"] .search{background:#261b23}#lab[data-theme="dark"] .search input{color:var(--ink)}
+#lab[data-theme="dark"] .filter{background:#392632;color:#e4c6d2}#lab[data-theme="dark"] .filter.active{background:#e7b4c8;color:#391526}
+#lab[data-theme="dark"] .section-head h2,#lab[data-theme="dark"] .card h3,#lab[data-theme="dark"] .open-demo{color:#f0c3d3}
+#lab[data-theme="dark"] .workflow{background:#30212b}#lab[data-theme="dark"] .tags span{background:#3a2933;color:#e1bfcd}
+#lab[data-theme="dark"] .head-link,#lab[data-theme="dark"] .theme-btn{background:#30212b;color:var(--ink);border-color:var(--line)}
+@media(max-width:950px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){header,main{width:calc(100% - 28px)}header{padding-top:15px}.brand b{font-size:27px}.brand img{width:30px;height:30px}.head-actions{gap:5px}.head-link,.theme-btn{padding:9px 10px;font-size:9px}.hero{padding:28px 22px}.stats{gap:7px}.stat{padding:11px 9px;gap:7px}.stat-icon{width:28px;height:28px}.stat strong{font-size:16px}.stat small{font-size:8px}.grid{grid-template-columns:1fr}.preview{height:155px}.steps{grid-template-columns:repeat(2,1fr)}.section-head{align-items:start;flex-direction:column}.toolbar{align-items:stretch}.search{min-width:100%}.topbar{gap:12px;font-size:8px}footer{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+.header-preview{display:grid;grid-template-columns:.72fr 1.28fr;gap:7px;align-items:center;padding:10px;background:linear-gradient(120deg,#fff8fb,#f6e7ed)}
+.mini-brand{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--wine)}
+.mini-brand img{width:30px;height:25px;object-fit:contain}
+.mini-brand b{font:400 20px/.9 "DM Serif Display",Georgia,serif;letter-spacing:.07em}
+.mini-promo{position:relative;display:flex;min-width:0;height:100%;flex-direction:column;align-items:flex-start;justify-content:flex-end;overflow:hidden;padding:10px;border-radius:9px;color:#fff;background:#6d153b}
+.mini-promo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%}
+.mini-promo:after{position:absolute;inset:0;content:"";background:linear-gradient(90deg,rgba(40,7,24,.68),rgba(40,7,24,.08))}
+.mini-promo span,.mini-promo strong{position:relative;z-index:1;text-shadow:0 2px 8px rgba(20,0,10,.35)}
+.mini-promo span{font-size:6px;font-weight:800;letter-spacing:.1em}
+.mini-promo strong{margin-top:5px;font:400 13px/1.02 "DM Serif Display",Georgia,serif}
+@media(max-width:620px){.header-preview{height:155px}.mini-brand b{font-size:17px}.mini-promo strong{font-size:12px}}
+
+.mini-promo img{left:auto;right:0;width:56%;object-fit:contain;object-position:center;padding:6px;background:#fffafd}
+.mini-promo:after{background:linear-gradient(90deg,rgba(40,7,24,.98) 0%,rgba(40,7,24,.88) 42%,rgba(40,7,24,.05) 100%)}
+.mini-promo span,.mini-promo strong,.mini-promo small{position:relative;z-index:1;max-width:58%}
+.mini-promo strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.05}
+.mini-promo small{margin-top:5px;font-size:6px;font-weight:700;color:#f9dce7;text-shadow:0 2px 8px rgba(20,0,10,.35)}
+.status.review{background:#eee4f5;color:#75478c}.admin-choices{display:flex;gap:5px;flex-wrap:wrap;margin-top:12px}.admin-choices a{padding:6px 8px;border:1px solid var(--line);border-radius:7px;font-size:10px;text-decoration:none;font-weight:700;color:var(--ink)}.admin-choices a:hover{background:var(--pink)}.state-filter{padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;font-size:11px}</style>
+</head>
+<body>
+<div id="lab" data-theme="light">
+<div class="topbar"><span><i></i>ITHIEL DESIGN INDEX</span><span>LABORATORIO VISUAL</span><span>LOCAL · 8178</span></div>
+<header>
+<a class="brand" href="./" aria-label="Índice Ithiel"><img src="assets/ithiel-lotus.svg" alt=""><span><b>ITHIEL</b><small>DISEÑO · COMPONENTES · EXPERIENCIA</small></span></a>
+<div class="head-actions">
+<a class="head-link primary" href="http://127.0.0.1:8177/motion-preview.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 3h7v7M10 14 21 3M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg>Ver última preview · 8177</a>
+<button class="theme-btn" id="theme-toggle" type="button"><svg viewBox="0 0 24 24"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/></svg>Dark mode</button>
+</div>
+</header>
+<main>
+<section class="hero">
+<div class="kicker">ITHIEL · Sistema de diseño en evolución</div>
+<h1>Avance del diseño Ithiel</h1>
+<p>Estado actualizado: escritorio diseñado hasta Motion 1.0; administrador en selección visual. Las previews no equivalen a publicación.</p>
+<div class="hero-bottom"><span class="hero-chip">8178 · Prototipos y variantes</span><span class="hero-chip">8177 · Preview acumulativa</span><span class="hero-chip">Primero probar, después integrar</span></div>
+</section>
+<section class="stats" aria-label="Estado del laboratorio"><div class="stat"><span class="stat-icon">✓</span><div><strong>6</strong><small>Componentes integrados localmente</small></div></div><div class="stat"><span class="stat-icon">◐</span><div><strong>7</strong><small>Previews listas o en revisión</small></div></div><div class="stat"><span class="stat-icon">○</span><div><strong>4</strong><small>Pendientes o en pausa</small></div></div></section>
+<div class="section-head"><div><h2>Biblioteca de componentes</h2><p>Elegí un área para revisar lo que ya está prototipado y lo que sigue.</p></div><span class="count-label" id="count-label">9 COMPONENTES</span></div>
+<section class="toolbar" aria-label="Filtros de componentes">
+<div class="filters">
+<button class="filter active" data-filter="all">Todo</button>
+<button class="filter" data-filter="estructura">Estructura</button>
+<button class="filter" data-filter="catalogo">Catálogo</button>
+<button class="filter" data-filter="compra">Compra</button>
+<button class="filter" data-filter="experiencia">Experiencia</button><button class="filter" data-filter="admin">Administrador</button>
+</div>
+<select class="state-filter" id="state-filter" aria-label="Estado"><option value="all">Todos los estados</option><option value="ready">Integrado local</option><option value="review">Preview lista</option><option value="planned">Pendiente / pausa</option></select><label class="search"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="search" type="search" placeholder="Buscar componente..." autocomplete="off"></label>
+</section>
+<section class="grid" id="component-grid">
+<article class="card" data-state="ready" data-group="catalogo" data-search="categorias carrusel galeria imagenes transiciones">
+<div class="preview categories"><img src="assets/bazar.webp" alt=""><img src="assets/makeup-category-v2.webp" alt=""><img src="assets/lenceria.png" alt=""><img src="assets/blanqueria.webp" alt=""><span class="preview-tag">Base 02 · Reveal Premium</span></div>
+<div class="card-body"><div class="card-top"><span class="group">Catálogo</span><span class="status ready">Integrado local</span></div><h3>02 · Categorías y portada</h3><p>Base 02 Reveal Premium: paneles continuos, diagonales alineadas, textos jerarquizados y CTA animado.</p><div class="card-bottom"><div class="tags"><span>Galería</span><span>Motion</span><span>Hover</span></div><a class="open-demo" href="http://127.0.0.1:8177/motion-preview.html">Abrir vista →</a></div></div>
+</article>
+<article class="card" data-state="ready" data-group="estructura" data-search="header cabecera navegacion menu logo topbar carrusel promociones">
+<div class="preview header-preview"><div class="mini-brand"><img src="assets/ithiel-lotus.svg" alt=""><b>ITHIEL</b></div><div class="mini-promo" data-latest-mini><img src="assets/ithiel-fallback.svg" alt=""><span>ÚLTIMOS INGRESOS</span><strong>Productos recién ingresados</strong><small>Minorista · Mayorista</small></div></div>
+<div class="card-body"><div class="card-top"><span class="group">Estructura</span><span class="status ready">Integrado local</span></div><h3>01 · Cabecera y navegación</h3><p>Logo ampliado a la izquierda y carrusel dinámico con los últimos productos publicados, fotografía y precios minorista y mayorista.</p><div class="card-bottom"><div class="tags"><span>Logo</span><span>Novedades</span><span>Precios</span><span>Responsive</span></div><a class="open-demo" href="http://127.0.0.1:8177/motion-preview.html">Abrir vista →</a></div></div>
+</article>
+<article class="card" data-state="ready" data-group="estructura" data-search="inicio hero portada destacados novedades banners">
+<div class="preview"><span class="preview-tag">Inicio</span><div class="mock-window"><div class="mock-line short"></div><div class="mock-line mid"></div><div class="mock-cards"><i></i><i></i><i></i></div></div></div>
+<div class="card-body"><div class="card-top"><span class="group">Estructura</span><span class="status ready">Integrado local</span></div><h3>02 · Portada y destacados</h3><p>Hero principal, productos nuevos, promociones y bloques para comunicar novedades.</p><div class="card-bottom"><div class="tags"><span>Hero</span><span>Destacados</span></div><a class="open-demo" href="http://127.0.0.1:8177/motion-preview.html">Abrir vista →</a></div></div>
+</article>
+<article class="card" data-state="ready" data-group="catalogo" data-search="productos tarjetas grilla catalogo fotos precios">
+<div class="preview"><span class="preview-tag">Product cards</span><div class="mock-window"><div class="mock-cards"><i></i><i></i><i></i></div><div class="mock-line mid"></div><div class="mock-line short"></div></div></div>
+<div class="card-body"><div class="card-top"><span class="group">Catálogo</span><span class="status ready">Integrado local</span></div><h3>04 · Grilla de productos</h3><p>Tarjetas con fotografía, nombre, precio minorista y mayorista, etiquetas y acciones.</p><div class="card-bottom"><div class="tags"><span>Cards</span><span>Precios</span></div><a class="open-demo" href="http://127.0.0.1:8177/motion-preview.html#latest-grid">Abrir vista →</a></div></div>
+</article>
+<article class="card" data-state="ready" data-group="catalogo" data-search="ficha detalle producto galeria zoom fotos">
+<div class="preview"><span class="preview-tag">Product detail</span><div class="mock-product"><div class="mock-photo"></div><div class="mock-info"><i></i><i></i><i></i><b></b></div></div></div>
+<div class="card-body"><div class="card-top"><span class="group">Catálogo</span><span class="status ready">Integrado local</span></div><h3>05 · Ficha y galería de producto</h3><p>Detalle ampliado, fotos, zoom, descripción, SKU y jerarquía de información.</p><div class="card-bottom"><div class="tags"><span>Detalle</span><span>Galería</span></div><a class="open-demo" href="http://127.0.0.1:8177/ficha-producto-preview.html?producto=febbd8cf-b440-47f6-9965-c2ce662acdbd">Abrir vista →</a></div></div>
+</article>
+<article class="card" data-state="review" data-group="compra" data-search="variantes colores talles stock mayorista minorista">
+<div class="preview"><span class="preview-tag">Variantes y precios</span><div class="mock-product"><div class="mock-photo"></div><div class="mock-info"><i></i><div class="mock-chips"><i></i><i></i><i></i></div><i></i><b></b></div></div></div>
+<div class="card-body"><div class="card-top"><span class="group">Compra</span><span class="status review">Preview lista</span></div><h3>06 · Variantes y precios</h3><p>Colores, talles, disponibilidad y presentación clara de las condiciones mayoristas y minoristas.</p><div class="card-bottom"><div class="tags"><span>Variantes</span><span>Stock</span></div><a class="open-demo" href="http://127.0.0.1:8177/variantes-cantidades-preview.html?producto=80964c2b-74ac-4487-b2bf-c6bdcf9a10c9">Abrir vista →</a></div></div>
+</article>
+<article class="card" data-state="ready" data-group="catalogo" data-search="buscador filtros subcategorias ordenar resultados">
+<div class="preview"><span class="preview-tag">Search & filters</span><div class="mock-window"><div class="mock-line mid"></div><div class="mock-chips"><i></i><i></i><i></i></div><div class="mock-cards"><i></i><i></i><i></i></div></div></div>
+<div class="card-body"><div class="card-top"><span class="group">Catálogo</span><span class="status ready">Integrado local</span></div><h3>03 · Buscador y barra fija</h3><p>Búsqueda global, rubros, subcategorías, filtros rápidos y estados sin resultados.</p><div class="card-bottom"><div class="tags"><span>Search</span><span>Filtros</span></div><a class="open-demo" href="http://127.0.0.1:8177/motion-preview.html">Abrir vista →</a></div></div>
+</article>
+<article class="card" data-state="review" data-group="compra" data-search="carrito mi pedido checkout whatsapp envio retiro cupón">
+<div class="preview"><span class="preview-tag">Checkout</span><div class="mock-cart"><strong>Mi pedido</strong><i></i><i></i><i></i><b></b></div></div>
+<div class="card-body"><div class="card-top"><span class="group">Compra</span><span class="status review">Preview lista</span></div><h3>07 · Mi pedido y checkout</h3><p>Resumen, cantidades, cupón, retiro o envío, seguimiento y confirmación por WhatsApp.</p><div class="card-bottom"><div class="tags"><span>Carrito</span><span>Checkout</span></div><a class="open-demo" href="http://127.0.0.1:8177/motion-preview.html">Abrir vista →</a></div></div>
+</article>
+<article class="card" data-state="review" data-group="experiencia" data-search="footer confianza beneficios redes envios experiencias contacto">
+<div class="preview"><span class="preview-tag">Experiencia</span><div class="mock-window"><div class="mock-cards"><i></i><i></i><i></i></div><div class="mock-line mid"></div><div class="mock-line short"></div></div></div>
+<div class="card-body"><div class="card-top"><span class="group">Experiencia</span><span class="status review">Preview revisada</span></div><h3>10 · Footer y redes</h3><p>Beneficios, footer, redes, WhatsApp, envíos, experiencias y contenido institucional.</p><div class="card-bottom"><div class="tags"><span>Footer</span><span>Contenido</span></div><a class="open-demo" href="http://127.0.0.1:8177/motion-preview.html#footer-ithiel">Abrir vista →</a></div></div>
+</article>
+<article class="card" data-group="compra" data-state="review" data-search="Cómo comprar Tres pasos y condiciones mayoristas en un único recuadro."><div class="preview"><span class="preview-tag">08</span><div class="mock-window"><div class="mock-top"><div class="mock-logo"></div><div class="mock-links"><i></i><i></i></div></div><div class="mock-line mid"></div><div class="mock-cards"><i></i><i></i><i></i></div></div></div><div class="card-body"><div class="card-top"><span class="group">compra</span><span class="status review">Preview revisada</span></div><h3>08 · Cómo comprar</h3><p>Tres pasos y condiciones mayoristas en un único recuadro.</p><div class="card-bottom"><div class="tags"><span>Guía · Mayorista</span></div><a class="open-demo" href="http://127.0.0.1:8177/motion-preview.html#como-comprar">Abrir vista →</a></div></div></article><article class="card" data-group="compra" data-state="review" data-search="Mi cuenta y registro Acceso, registro e historial. Estados de beneficio mayorista."><div class="preview"><span class="preview-tag">09</span><div class="mock-window"><div class="mock-top"><div class="mock-logo"></div><div class="mock-links"><i></i><i></i></div></div><div class="mock-line mid"></div><div class="mock-cards"><i></i><i></i><i></i></div></div></div><div class="card-body"><div class="card-top"><span class="group">compra</span><span class="status review">Preview lista</span></div><h3>09 · Mi cuenta y registro</h3><p>Acceso, registro e historial. Estados de beneficio mayorista.</p><div class="card-bottom"><div class="tags"><span>Cuenta · Auth</span></div><a class="open-demo" href="http://127.0.0.1:8177/cuenta-preview.html">Abrir vista →</a></div></div></article><article class="card" data-group="experiencia" data-state="review" data-search="Ithiel Motion 1.0 Doce efectos aprobados, implementados y depurados."><div class="preview"><span class="preview-tag">10.1</span><div class="mock-window"><div class="mock-top"><div class="mock-logo"></div><div class="mock-links"><i></i><i></i></div></div><div class="mock-line mid"></div><div class="mock-cards"><i></i><i></i><i></i></div></div></div><div class="card-body"><div class="card-top"><span class="group">experiencia</span><span class="status review">Aprobado · preview</span></div><h3>10.1 · Ithiel Motion 1.0</h3><p>Doce efectos aprobados, implementados y depurados.</p><div class="card-bottom"><div class="tags"><span>Motion · 12 efectos</span></div><a class="open-demo" href="http://127.0.0.1:8177/motion-preview.html">Abrir vista →</a></div></div></article><article class="card" data-group="admin" data-state="review" data-search="Administrador · Dashboard Diseño 07 Hybrid aprobado. Los otros seis se conservan como referencia."><div class="preview"><span class="preview-tag">11.1</span><div class="mock-window"><div class="mock-top"><div class="mock-logo"></div><div class="mock-links"><i></i><i></i></div></div><div class="mock-line mid"></div><div class="mock-cards"><i></i><i></i><i></i></div></div></div><div class="card-body"><div class="card-top"><span class="group">admin</span><span class="status review">Hybrid aprobado</span></div><h3>11.1 · Administrador · Dashboard</h3><p>Studio, Commerce y Control. Elegir diseño antes de integrar.</p><div class="card-bottom"><div class="tags"><span>Admin · 7 modelos</span></div><a class="open-demo" href="admin-dashboard-preview.html?v=1">Abrir vista →</a></div><div class="admin-choices"><a href="admin-dashboard-preview.html?v=1">01 Studio</a><a href="admin-dashboard-preview.html?v=2">02 Commerce</a><a href="admin-dashboard-preview.html?v=3">03 Control</a><a href="admin-dashboard-preview.html?v=4">04 Signature</a><a href="admin-dashboard-preview.html?v=5">05 Business</a><a href="admin-dashboard-preview.html?v=6">06 Intelligence</a><a href="admin-dashboard-preview.html?v=7">07 Hybrid ✓</a><a href="admin-products-preview.html?v=7">11.2 Productos</a></div></div></article><article class="card" data-group="admin" data-state="planned" data-search="Módulos administrativos Productos: preview disponible. Variantes, precios, pedidos, clientes, proveedores, configuración y auditoría: pendientes."><div class="preview"><span class="preview-tag">11.2–11.9</span><div class="mock-window"><div class="mock-top"><div class="mock-logo"></div><div class="mock-links"><i></i><i></i></div></div><div class="mock-line mid"></div><div class="mock-cards"><i></i><i></i><i></i></div></div></div><div class="card-body"><div class="card-top"><span class="group">admin</span><span class="status planned">Pendiente</span></div><h3>11.2–11.9 · Módulos administrativos</h3><p>Productos, variantes, precios, pedidos, clientes, proveedores, configuración y auditoría.</p><div class="card-bottom"><div class="tags"><span>Admin</span></div><span class="queued">Sin integrar</span></div></div></article><article class="card" data-group="estructura" data-state="planned" data-search="Integración y pruebas finales Unificar previews y validar compras y autenticación reales antes de publicar."><div class="preview"><span class="preview-tag">12</span><div class="mock-window"><div class="mock-top"><div class="mock-logo"></div><div class="mock-links"><i></i><i></i></div></div><div class="mock-line mid"></div><div class="mock-cards"><i></i><i></i><i></i></div></div></div><div class="card-body"><div class="card-top"><span class="group">estructura</span><span class="status planned">Pendiente</span></div><h3>12 · Integración y pruebas finales</h3><p>Unificar previews y validar compras y autenticación reales antes de publicar.</p><div class="card-bottom"><div class="tags"><span>QA</span></div><span class="queued">Sin integrar</span></div></div></article><article class="card" data-group="experiencia" data-state="planned" data-search="Versión móvil Pendiente hasta autorización expresa para rediseñar móvil."><div class="preview"><span class="preview-tag">13</span><div class="mock-window"><div class="mock-top"><div class="mock-logo"></div><div class="mock-links"><i></i><i></i></div></div><div class="mock-line mid"></div><div class="mock-cards"><i></i><i></i><i></i></div></div></div><div class="card-body"><div class="card-top"><span class="group">experiencia</span><span class="status planned">En pausa</span></div><h3>13 · Versión móvil</h3><p>Pendiente hasta autorización expresa para rediseñar móvil.</p><div class="card-bottom"><div class="tags"><span>Mobile</span></div><span class="queued">Sin integrar</span></div></div></article><article class="card" data-group="estructura" data-state="planned" data-search="Publicación definitiva Publicar únicamente después de aprobar la integración."><div class="preview"><span class="preview-tag">14</span><div class="mock-window"><div class="mock-top"><div class="mock-logo"></div><div class="mock-links"><i></i><i></i></div></div><div class="mock-line mid"></div><div class="mock-cards"><i></i><i></i><i></i></div></div></div><div class="card-body"><div class="card-top"><span class="group">estructura</span><span class="status planned">Pendiente</span></div><h3>14 · Publicación definitiva</h3><p>Publicar únicamente después de aprobar la integración.</p><div class="card-bottom"><div class="tags"><span>Producción</span></div><span class="queued">Sin integrar</span></div></div></article></section>
+<div class="empty" id="empty">No encontramos componentes con ese filtro.</div>
+<section class="workflow"><h2>Cómo vamos a trabajar</h2><div class="steps"><div class="step"><b>01 · Explorar</b><span>Crear variantes visuales aisladas en 8178.</span></div><div class="step"><b>02 · Comparar</b><span>Revisar en pantalla y elegir la mejor opción.</span></div><div class="step"><b>03 · Integrar</b><span>Pasar únicamente lo aprobado a 8177.</span></div><div class="step"><b>04 · Validar</b><span>Comprobar escritorio, móvil y funcionamiento real.</span></div></div></section>
+<footer><span>ITHIEL · Design Index · Laboratorio local</span><span>8178 = prototipos · 8177 = tienda local y previews</span></footer>
+</main>
+</div>
+<script>
+(()=>{
+const root=document.getElementById('lab'),cards=[...document.querySelectorAll('.card')],filters=[...document.querySelectorAll('.filter')],search=document.getElementById('search');
+let group='all';
+function apply(){const term=search.value.trim().toLocaleLowerCase('es');let shown=0;cards.forEach(card=>{const groupOk=group==='all'||card.dataset.group===group;const text=(card.dataset.search+' '+card.innerText).toLocaleLowerCase('es');const searchOk=!term||text.includes(term);card.hidden=!(groupOk&&searchOk&&(document.getElementById('state-filter').value==='all'||card.dataset.state===document.getElementById('state-filter').value));if(!card.hidden)shown++});document.getElementById('count-label').textContent=shown+' COMPONENTES';document.getElementById('empty').style.display=shown?'none':'block'}
+filters.forEach(btn=>btn.addEventListener('click',()=>{group=btn.dataset.filter;filters.forEach(f=>f.classList.toggle('active',f===btn));apply()}));
+search.addEventListener('input',apply);document.getElementById('state-filter').addEventListener('change',apply);
+document.getElementById('theme-toggle').addEventListener('click',()=>{const dark=root.dataset.theme!=='dark';root.dataset.theme=dark?'dark':'light';document.getElementById('theme-toggle').lastChild.textContent=dark?' Light mode':' Dark mode'});
+apply();
+})();
+</script>
+</body></html>
