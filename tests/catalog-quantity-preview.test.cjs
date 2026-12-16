@@ -1,0 +1,3 @@
+const a=require("node:assert/strict"),q=require("../scripts/catalog-quantity-preview.js");
+const p={id:"p",detailsLoaded:true,stock:5,available:true};const v={id:"red",stock:2,available:true};const pv={...p,hasVariants:true,variants:[v]};
+a.equal(q.limit(p,null,[]),5);a.equal(q.limit(p,null,[{cartKey:"p:base",qty:3}]),2);a.equal(q.limit(p,null,[{cartKey:"p:base",qty:5}]),0);a.equal(q.limit(pv,null,[]),0);a.equal(q.limit(pv,v,[{cartKey:"p:red",qty:1}]),1);a.equal(q.limit(pv,v,[{cartKey:"p:blue",qty:2}]),2);a.equal(q.limit(pv,{...v,available:false},[]),0);a.equal(q.limit({...p,stock:null},null,[]),1);a.equal(q.limit({...p,detailsLoaded:false},null,[]),0);a.equal(q.clamp(99,3),3);a.equal(q.clamp(-3,3),1);a.equal(q.clamp(1,0),0);console.log("PASS: 12 quantity checks");

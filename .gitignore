@@ -20,3 +20,8 @@ build/
 *.rar
 *.7z
 *.bak
+
+# Local design work and Supabase CLI state
+backups/
+supabase/.temp/
+design-lab-8178/_archive/

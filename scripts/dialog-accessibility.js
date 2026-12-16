@@ -128,6 +128,51 @@ dialogSelectors.forEach((selector) => {
     const priceType = document.querySelector("#cart-price-type");
     const rule = document.querySelector("#cart-rule");
     const total = document.querySelector("#cart-total");
+    // P07 preview: explicit wholesale eligibility and an itemized discount summary.
+    const breakdown = document.querySelector("#cart-discount-breakdown");
+    if (breakdown) {
+      const limits = typeof previewWholesaleLimits === "function" ? previewWholesaleLimits() : {amount:30000,qty:15};
+      const qualifies = state.wholesaleTotal >= limits.amount || state.qty >= limits.qty;
+      const subtotal = qualifies ? state.wholesaleTotal : state.retailTotal;
+      const saving = Math.max(0, state.retailTotal - state.wholesaleTotal);
+      const finalTotal = discountedTotal(subtotal);
+      const couponSaving = Math.max(0, subtotal - finalTotal);
+      const put = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
+      const show = (id, yes) => { const el = document.getElementById(id); if (el) el.hidden = !yes; };
+      put("cart-original-subtotal", money(state.retailTotal));
+      put("cart-wholesale-saving", (qualifies ? "−" : "") + money(saving));
+      put("cart-saving-label", qualifies ? "Descuento mayorista" : "Ahorro potencial");
+      breakdown.dataset.qualified = String(qualifies);
+      put("cart-coupon-saving", "−" + money(couponSaving));
+      put("cart-coupon-saving-label", "Cupón" + (couponState.valid ? " (" + couponState.discountPercent + "%)" : ""));
+      show("cart-coupon-saving-row", couponState.valid && couponSaving > 0);
+      put("cart-wholesale-subtotal", money(state.wholesaleTotal));
+      put("cart-quantity-progress", state.qty + " / " + limits.qty + " unidades");
+      put("cart-money-progress", money(state.wholesaleTotal) + " / " + money(limits.amount));
+      const progress = modal.querySelector(".cart-progress");
+      if (progress) {
+        const percent = Math.min(100, Math.floor(Math.max(state.wholesaleTotal / limits.amount, state.qty / limits.qty) * 100));
+        progress.setAttribute("aria-valuenow", String(percent));
+        progress.firstElementChild.style.width = percent + "%";
+      }
+      if (priceType) {
+        priceType.textContent = qualifies ? "Mayorista" : "Minorista";
+        priceType.className = "cart-price-type " + (qualifies ? "is-wholesale" : "is-retail");
+      }
+      if (rule) {
+        rule.className = "cart-rule " + (qualifies ? "ok" : "warn");
+        if (qualifies) {
+          const reason = state.wholesaleTotal >= limits.amount && state.qty >= limits.qty ? "Alcanzaste ambos mínimos" : state.qty >= limits.qty ? "Alcanzaste " + limits.qty + " unidades" : "Alcanzaste " + money(limits.amount) + " a precio mayorista";
+          rule.textContent = reason + ". Mayorista en todo el pedido.";
+        } else {
+          rule.textContent = "Faltan " + money(Math.max(0, limits.amount - state.wholesaleTotal)) + " a precio mayorista o " + Math.max(0, limits.qty - state.qty) + " unidades.";
+        }
+      }
+      show("cart-repurchase-candidate", false);
+      if (total) total.textContent = money(finalTotal);
+      return;
+    }
+
 
     if (state.initialWholesale) {
       if (priceType) {
@@ -202,6 +247,7 @@ dialogSelectors.forEach((selector) => {
     async (event) => {
       const plus = event.target.closest("[data-cart-plus]");
       if (!plus) return;
+      if (location.pathname.endsWith('-preview.html') && document.querySelector('#cart-discount-breakdown') && matchMedia('(min-width:901px)').matches) return;
       const index = Number(plus.dataset.cartPlus);
       const item = readCart()[index];
       if (!item) return;
@@ -438,6 +484,7 @@ dialogSelectors.forEach((selector) => {
     async (event) => {
       const button = event.target.closest("#cart-send");
       if (!button) return;
+      if (location.pathname.endsWith('-preview.html')) { event.preventDefault(); event.stopImmediatePropagation(); notify('Vista de prueba: no se envían pedidos reales.'); return; }
       event.preventDefault();
       event.stopImmediatePropagation();
 
@@ -491,6 +538,7 @@ dialogSelectors.forEach((selector) => {
     }
   });
 
+  document.addEventListener("ithiel:cart-rendered", patchCartSummary);
   window.addEventListener("DOMContentLoaded", () => {
     ensureCouponUi();
     patchCartSummary();

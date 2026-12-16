@@ -1,0 +1,6 @@
+/* Desktop header: one brand mark, no duplicated decorative lotus. */
+@media(min-width:901px){
+#ithiel-approved-header .ithiel-header-background{background:linear-gradient(112deg,#fffafb 0%,#faedf2 65%,#f3e1e9 100%)!important}
+#ithiel-approved-header .ithiel-header-background::before,#ithiel-approved-header .ithiel-header-background::after{content:none!important;background:none!important;display:none!important}
+#ithiel-approved-header[data-theme="dark"] .ithiel-header-background{background:linear-gradient(112deg,#281923 0%,#33212d 65%,#402636 100%)!important}
+}

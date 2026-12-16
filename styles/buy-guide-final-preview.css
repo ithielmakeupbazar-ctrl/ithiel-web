@@ -1,0 +1,39 @@
+/* P08 desktop-only buying guide. */
+.buy-guide-v08{display:none}
+@media(min-width:901px){
+#como-comprar.buy-guide{padding:24px!important;margin-top:45px!important;border-radius:14px;background:var(--surface,#fff7fa);border:1px solid var(--line,#ead7df)}
+#como-comprar>.buy08-legacy{display:none}
+#como-comprar .buy-guide-v08{display:grid;gap:15px;color:var(--text,#351522)}
+.buy08-head{display:flex;align-items:end;justify-content:space-between;gap:12px}
+.buy08-eyebrow{font-size:10px;letter-spacing:.12em;color:#9b4065;font-weight:700}
+.buy08-head h2{font:400 29px/1.1 "DM Serif Display",Georgia,serif;margin:4px 0 0}
+.buy08-account{display:inline-flex;gap:5px;align-items:center;font-size:11px;color:#780a38;font-weight:700;text-decoration:none}
+.buy08-account svg,.buy08-steps svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.buy08-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.buy08-steps article{position:relative;display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line,#ead7df);border-radius:9px;background:var(--card,#fff);min-height:72px}
+.buy08-steps svg{width:25px;height:25px;flex:none;color:#9b4065}
+.buy08-number{position:absolute;top:7px;right:7px;color:#ae8397;font-size:9px;font-weight:700}
+.buy08-steps h3{font-size:13px;margin:0 13px 4px 0;color:inherit}
+.buy08-steps p,.buy08-benefit-intro p{margin:0;font-size:11px;line-height:1.4;color:inherit;opacity:.8}
+.buy08-benefits{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1.2fr) auto;align-items:center;gap:13px;padding:12px;border:1px solid var(--line,#ead7df);border-radius:9px;background:var(--card,#fff)}
+.buy08-benefit-intro h3{font:400 19px/1.2 "DM Serif Display",Georgia,serif;margin:2px 0 4px}
+.buy08-tier{display:grid;gap:3px;border-left:1px solid var(--line,#ead7df);padding-left:12px;min-width:0}
+.buy08-tier>span{font-size:11px;font-weight:600}
+.buy08-tier strong{font-size:15px;line-height:1.3;color:#9b4065}
+.buy08-tier strong small{font-size:10px;font-weight:400}
+.buy08-tier>small{font-size:10px;line-height:1.3;opacity:.8}
+}
+@media(min-width:901px) and (max-width:1100px){.buy08-benefits{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.buy08-tier strong{font-size:13px}.buy08-steps article{padding:10px 8px}.buy08-steps svg{width:20px;height:20px}}
+
+/* V3: one benefits box, aligned columns and vertical separators */
+@media(min-width:901px){
+.buy08-benefits{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:10px 0;border:1px solid var(--line,#ead7df);border-radius:9px;background:var(--card,#fff);align-items:stretch}
+.buy08-benefits>div{position:relative;display:grid;grid-template-rows:14px 24px minmax(26px,auto);align-content:center;align-items:center;justify-items:center;gap:3px;min-height:76px;padding:0 12px;border:0;border-radius:0;background:transparent;text-align:center}
+.buy08-benefits>div+div::before{content:"";position:absolute;left:-5px;top:8px;bottom:8px;width:1px;background:var(--line,#ead7df)}
+.buy08-benefit-intro h3{font-size:19px;line-height:24px;margin:0}
+.buy08-benefit-intro p{font-size:10px;line-height:1.3;margin:0;max-width:250px;text-align:center}
+.buy08-tier>span{font-size:11px;line-height:14px}
+.buy08-tier strong{line-height:24px}
+.buy08-tier>small{font-size:10px;line-height:1.3;text-align:center}
+}
+@media(min-width:901px) and (max-width:1100px){.buy08-benefits>div{padding:0 7px}.buy08-benefit-intro h3{font-size:17px}}

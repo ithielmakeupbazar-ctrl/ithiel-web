@@ -1,0 +1,40 @@
+/* Ithiel Popup System 1.0 · Desktop preview */
+@media(min-width:901px){
+body{--ip-bg:#fffafb;--ip-ink:#351522;--ip-muted:#846677;--ip-line:#e9d5df;--ip-soft:#f9edf3;--ip-accent:#780a38;--ip-field:#fff}
+body[data-popup-theme=dark]{--ip-bg:#30212d;--ip-ink:#f7e7ef;--ip-muted:#d5b7c7;--ip-line:#604153;--ip-soft:#412a3a;--ip-accent:#f1b9d4;--ip-field:#382632}
+#whatsapp-modal .whatsapp-pop,#social-modal .social-pop,#account-modal .auth-pop,#register-modal .auth-pop,#shipping-info-dialog{box-sizing:border-box!important;background:var(--ip-bg)!important;color:var(--ip-ink)!important;border:1px solid var(--ip-line)!important;border-radius:16px!important;box-shadow:0 18px 65px #240c2255!important;padding:24px!important;text-align:left!important;width:min(440px,calc(100vw - 36px))!important;max-width:none!important;max-height:calc(100dvh - 36px);overflow:auto}
+#shipping-info-dialog{width:min(660px,calc(100vw - 36px))!important;position:fixed;margin:auto;inset:0}
+#shipping-info-dialog::backdrop{background:#24131ed0;backdrop-filter:blur(3px)}
+.whatsapp-modal .whatsapp-backdrop,.social-modal .social-backdrop,.auth-modal .auth-backdrop{background:#24131eaa!important;backdrop-filter:blur(3px)}
+#whatsapp-modal .whatsapp-close,#social-modal .social-close,.auth-modal .auth-close,.ip-close{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:30px;height:30px;padding:0;border:1px solid var(--ip-line)!important;border-radius:8px!important;background:var(--ip-field)!important;color:var(--ip-ink)!important;font-size:21px;line-height:1;cursor:pointer}
+.ip-head{display:flex;align-items:center;gap:12px;padding-right:27px;margin-bottom:15px}
+.ip-head>div:last-child{min-width:0;flex:1}.ip-icon{display:grid;place-items:center;flex:0 0 43px;width:43px;height:43px;border:1px solid var(--ip-line);background:var(--ip-soft);border-radius:11px;color:var(--ip-accent)}
+.ip-icon svg,.ip-row svg,.ip-cta svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ip-icon.wa{color:#25b95f}.ip-icon img{width:24px;height:24px;filter:brightness(0) saturate(100%) invert(57%) sepia(96%) saturate(730%) hue-rotate(86deg) brightness(91%) contrast(88%)}
+.ip-head .tag{margin:0 0 3px!important;color:var(--ip-accent)!important;font-size:9px!important;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.ip-head h2,#account-modal h2,#register-modal h2{font:400 25px/1.15 "DM Serif Display",Georgia,serif!important;margin:0!important;color:var(--ip-ink)!important}
+.ip-copy,#account-modal .auth-pop>p:not(.tag),#register-modal .auth-pop>p:not(.tag){color:var(--ip-muted)!important;font-size:12px!important;line-height:1.5!important;margin:0 0 14px!important}
+.ip-list{display:grid;gap:7px}.ip-row{display:flex!important;align-items:center;gap:10px;text-decoration:none!important;color:var(--ip-ink)!important;border:1px solid var(--ip-line)!important;background:var(--ip-field)!important;border-radius:8px!important;padding:10px!important;min-height:49px!important;font-size:12px!important;text-align:left!important;box-shadow:none!important}
+.ip-row>div{flex:1;min-width:0}.ip-row b,.ip-row small{display:block}.ip-row small{color:var(--ip-muted);font-size:10px;margin-top:3px}.ip-row .ip-platform{color:var(--ip-accent)}.ip-row .ip-instagram{color:#c23d83}.ip-row .ip-facebook{color:#2878ed}
+.ip-row:hover{border-color:var(--ip-accent)!important;background:var(--ip-soft)!important}
+.ip-cta,#whatsapp-modal .whatsapp-action{display:flex!important;align-items:center;justify-content:center;gap:8px;min-height:39px;padding:9px 13px!important;border-radius:8px!important;background:#198548!important;color:#fff!important;border:0!important;font-size:12px!important;font-weight:700!important;text-decoration:none!important}
+.ip-note{font-size:11px;color:var(--ip-muted);line-height:1.5;margin:12px 0 0}.ip-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.ip-zone{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;text-align:left;background:var(--ip-field);color:var(--ip-ink);border:1px solid var(--ip-line);border-radius:7px;padding:9px;font:inherit;font-size:11px;cursor:pointer}.ip-zone b{color:var(--ip-accent);white-space:nowrap}.ip-zone[aria-pressed=true]{background:var(--ip-soft);border-color:var(--ip-accent)}.ip-zone:hover{border-color:var(--ip-accent)}
+.ip-zone-result{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px;background:var(--ip-soft);border-radius:8px;margin-top:11px;font-size:12px;color:var(--ip-ink)}
+.ip-zone-result span{color:var(--ip-muted)}.ip-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:11px;font-size:11px}.ip-foot a,.ip-switch a{color:var(--ip-accent);font-weight:700}
+#account-modal .auth-pop,#register-modal .auth-pop{position:relative}
+.auth-modal .auth-pop form{display:grid!important;gap:9px!important}
+.auth-modal .auth-pop input{background:var(--ip-field)!important;color:var(--ip-ink)!important;border:1px solid var(--ip-line)!important;border-radius:7px!important;min-height:39px!important;padding:10px!important;font-size:12px!important}
+.auth-modal .pass-field input{padding-right:42px!important}.auth-modal .show-pass{color:var(--ip-muted)!important}
+.auth-modal .auth-action,.auth-modal .google-action{min-height:39px!important;border-radius:7px!important;font-size:12px!important}
+.auth-modal .auth-action{background:var(--ip-accent)!important;color:var(--ip-bg)!important}
+.auth-modal .google-action{background:var(--ip-field)!important;color:var(--ip-ink)!important;border:1px solid var(--ip-line)!important}
+.auth-modal .auth-message:empty{display:none!important}.ip-switch{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;font-size:11px;color:var(--ip-muted)}
+.ip-switch button{padding:0;border:0;background:transparent;color:var(--ip-accent);font:inherit;font-weight:700;cursor:pointer}
+.ip-close:focus-visible,.ip-row:focus-visible,.ip-zone:focus-visible,.ip-switch button:focus-visible{outline:2px solid var(--ip-accent);outline-offset:2px}
+}
+@media(prefers-reduced-motion:no-preference) and (min-width:901px){@keyframes ip-in{from{opacity:0;transform:translateY(5px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}#whatsapp-modal.open .whatsapp-pop,#social-modal.open .social-pop,.auth-modal.open .auth-pop,#shipping-info-dialog[open]{animation:ip-in .2s ease-out}}
+@media(max-width:900px){.ip-desktop-only,#shipping-info-dialog{display:none!important}}
+
+@media(min-width:901px){.ip-legacy{display:none!important}}
+@media(max-width:900px){.ip-legacy{display:contents}}
+@media(min-width:901px){#whatsapp-modal .whatsapp-pop::before,#whatsapp-modal .whatsapp-pop::after,#social-modal .social-pop::before,#social-modal .social-pop::after,.auth-modal .auth-pop::before,.auth-modal .auth-pop::after{content:none!important;display:none!important}#whatsapp-modal .whatsapp-pop,#social-modal .social-pop,.auth-modal .auth-pop{overflow-x:hidden!important}.ip-desktop-only{width:100%;min-width:0;max-width:100%}}

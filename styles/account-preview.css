@@ -1,0 +1,64 @@
+/* P09 isolated desktop account design */
+.account09-brand,.account09-wholesale,.account09-switch,.account09-demo,.account09-password-toggle,.account09-forgot,.account09-register-note{display:none}
+@media(min-width:901px){
+html{color-scheme:light}body{display:grid!important;grid-template-columns:minmax(300px,390px) minmax(0,620px)!important;gap:clamp(22px,4vw,65px)!important;align-items:center!important;justify-content:center!important;min-height:100vh!important;padding:38px!important;background:#fff7fa!important;color:#351522!important;font-family:"DM Sans","Segoe UI",sans-serif!important}
+.account-brand{display:none!important}.account09-brand{display:flex;flex-direction:column;align-self:stretch;justify-content:center;gap:35px;padding:35px 28px;border-radius:18px;min-height:540px;max-width:390px;color:#fff;background:radial-gradient(circle at 100% 0%,#bd5c83,transparent 45%),linear-gradient(145deg,#780a38,#9b4065);position:relative;overflow:hidden}
+.account09-brand:after{content:"";position:absolute;bottom:-140px;right:-125px;width:350px;height:350px;border:1px solid #ffffff30;border-radius:50%;pointer-events:none}
+.account09-logo{display:inline-flex;gap:7px;align-items:center;color:white;text-decoration:none;width:fit-content}
+.account09-logo img{width:46px;height:46px;filter:brightness(0) invert(1)}
+.account09-logo span{font:400 45px/1 "DM Serif Display",Georgia,serif;letter-spacing:-.045em}
+.account09-brand-copy>span{font-size:9px;letter-spacing:.1em;color:#f9d6e3;font-weight:700}
+.account09-brand h2{font:400 43px/1.06 "DM Serif Display",Georgia,serif;margin:10px 0}
+.account09-brand p{color:#f8e6ee!important;text-align:left!important;font-size:13px!important;line-height:1.6!important;margin:0!important}
+.account09-brand-benefits{display:grid;gap:10px;font-size:12px;color:#fff}
+.account09-brand-benefits span{display:flex;align-items:center;gap:8px}
+.account09-brand-benefits svg,.account09-wholesale svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+main{width:100%!important;max-width:620px!important;min-width:0!important;padding:24px!important;border-radius:14px!important;background:#fff!important;box-shadow:0 10px 35px #780a3810!important;backdrop-filter:none!important;border:1px solid #ead7df!important}
+main h1{font:400 29px/1.1 "DM Serif Display",Georgia,serif!important;letter-spacing:0!important;color:#351522!important;text-align:left!important;margin:7px 0!important}
+main p{font-size:12px!important;text-align:left!important;line-height:1.45!important}
+main .back{margin:0 0 12px!important;padding:6px 10px!important;font-size:11px!important;background:white!important;border:1px solid #ead7df!important;border-radius:6px!important}
+#access-view{max-width:380px;margin:auto}
+#access-view>p{margin:6px 0 14px}
+#access-view .google{margin:12px 0!important;background:white!important;color:#351522!important;box-shadow:none!important}
+main button,main input,main textarea,.phone{border-radius:7px!important;box-shadow:none!important;min-height:39px!important;font-size:12px!important}
+main button{padding:9px 12px!important;background:#780a38!important;border:1px solid #780a38!important}
+main button:hover{transform:none!important;box-shadow:none!important;background:#9b4065!important}
+main .secondary,main .logout{background:white!important;border-color:#ead7df!important;color:#780a38!important}
+main .secondary:hover,main .logout:hover{background:#fff0f6!important}
+main label{font-size:11px!important;gap:5px!important;margin:10px 0!important}
+main input,main textarea{padding:10px!important;background:#fff!important;border:1px solid #e6c9d5!important}
+main input:focus,main textarea:focus{box-shadow:0 0 0 3px #f8dce8!important;border-color:#ab6384!important}
+main .phone{background:white!important}
+main .consent input{min-height:auto!important}
+.account09-switch{display:flex;gap:8px;margin-top:12px;align-items:center;font-size:11px;color:#80606e}
+.account09-switch a,.account09-forgot{color:#780a38;font-weight:600;text-decoration:underline;cursor:pointer}
+#access-view .row{grid-template-columns:1fr!important}
+#access-view #signup{display:none!important}
+.account09-forgot{display:inline-flex;margin:0 0 10px;font-size:11px}
+.account09-register-note{display:block;color:#80606e;font-size:11px;line-height:1.4;margin:7px 0}
+.account09-password-wrap{position:relative}
+.account09-password-wrap input{padding-right:46px!important}
+.account09-password-toggle{display:grid!important;place-items:center;position:absolute;right:5px;top:4px;width:32px!important;height:31px;min-height:31px!important;padding:0!important;background:white!important;color:#780a38!important;border:0!important}
+.account09-password-toggle svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7}
+#profile-view .account-email{padding:0!important;background:none!important;border:0!important;color:#80606e!important;margin:0 0 12px!important;font-weight:400!important;overflow-wrap:anywhere}
+.account09-wholesale{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:11px;background:#fff6fa;border:1px solid #ead7df;border-radius:8px;margin:0 0 14px}
+.account09-wholesale-main{display:flex;align-items:center;gap:9px;min-width:0}
+.account09-wholesale svg{color:#9b4065;flex:none;width:24px;height:24px}
+.account09-wholesale-main>div,.account09-expiry{display:grid;gap:3px}
+.account09-wholesale-main span{font-size:9px;letter-spacing:.08em;color:#80606e;font-weight:600}
+.account09-wholesale-main strong{font-size:13px;color:#780a38}
+.account09-wholesale small{font-size:11px;color:#80606e}
+.account09-wholesale[data-status=returning] .account09-wholesale-main strong,.account09-wholesale[data-status=returning] .account09-expiry strong{color:#287746}
+.account09-wholesale[data-status=expired] .account09-wholesale-main strong{color:#a25119}
+.account09-expiry{text-align:right;flex:none}.account09-expiry strong{font-size:18px;color:#780a38}
+#profile-view .account-orders{border-top:1px solid #ead7df;padding-top:12px;margin-top:15px}
+#orders-title{font:400 20px/1.2 "DM Serif Display",Georgia,serif!important;margin:0 0 8px}
+#orders-list{max-height:260px;overflow:auto}
+.account-order{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:10px 0;border-bottom:1px solid #ead7df;font-size:12px}
+.account-order>div{display:grid;gap:4px}.account-order>div:nth-child(2){text-align:right}
+.account-order span,.account-order small{color:#80606e;font-size:10px}.account-order small{grid-column:1/-1}
+#profile-view #edit-profile,#profile-view #change-password{margin:6px 0!important}
+#profile-view #logout{margin:10px 0 0!important}
+.account09-demo:not([hidden]){display:block;margin:0 0 10px;padding:6px 8px;font-size:10px;color:#765966;border:1px dashed #e6c9d5;border-radius:6px}
+body[data-account-demo] #profile-view .secondary,body[data-account-demo] #logout{opacity:.6;cursor:not-allowed}
+}

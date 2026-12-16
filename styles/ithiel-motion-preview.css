@@ -1,0 +1,20 @@
+/* Ithiel Motion 1.0 — original, dependency-free desktop effects */
+@keyframes im-shimmer{from{background-position:200% 0}to{background-position:-100% 0}}
+@media(min-width:901px) and (prefers-reduced-motion:no-preference){
+#latest-grid .card,#drawer-products .drawer-product{transition:border-color .2s,box-shadow .22s!important}
+#latest-grid .card:hover,#drawer-products .drawer-product:hover{transform:none!important;border-color:#c78da8!important;box-shadow:0 5px 16px #780a3812!important}
+#latest-grid .product-media img,#drawer-products .product-media img{transition:transform .28s cubic-bezier(.2,.7,.3,1),opacity .18s!important}
+#latest-grid .card:hover .product-media img,#drawer-products .drawer-product:hover .product-media img{transform:scale(1.035)}
+#cart-modal .cart-progress>span{transition:width .32s cubic-bezier(.2,.7,.3,1),background-color .25s!important}
+#cart-modal .cart-progress[data-motion-qualified="true"]>span{background:#287746}
+#ithiel-approved-header,#ithiel-approved-header .header-utility-nav,#ithiel-categories,.polish-float,.footer10,.footer10 a,.footer10 h3,.footer10-bottom{transition:background-color .25s,color .25s,border-color .25s!important}
+#detail-add.motion-confirmed{position:relative;background:#287746!important;color:transparent!important}
+#detail-add.motion-confirmed:after{content:"✓ Agregado al pedido";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:12px}
+.motion-photo-loading{background:linear-gradient(100deg,#eadfe600 20%,#d4a6ba35 48%,#eadfe600 76%),#f6edf2!important;background-size:220% 100%!important;animation:im-shimmer 1.3s linear 4!important}
+.motion-photo-loading img{opacity:0}
+#smart-search-results mark.motion-match{background:#f2dce8;color:#780a38;border-radius:2px;padding:0;font-weight:700}
+.motion-fly{position:fixed!important;z-index:2147483000;object-fit:contain;border:1px solid #d7a9bf;border-radius:8px;background:#fff;pointer-events:none;box-shadow:0 5px 14px #35152222}
+.cart-button svg,.footer10 a svg,.buy08-steps svg,.polish-theme svg{transition:transform .18s ease}
+.cart-button:hover svg,.footer10 a:hover svg,.polish-theme:hover svg{transform:translateY(-1px)}
+}
+@media(prefers-reduced-motion:reduce){.motion-fly{display:none!important}.motion-photo-loading{animation:none!important}#cart-modal .cart-progress>span{transition:none!important}}

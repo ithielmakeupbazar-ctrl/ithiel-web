@@ -1,0 +1,22 @@
+/* P05 desktop-only preview. Original CSS; no extra dependencies. */
+@media(min-width:901px){
+#drawer-products .drawer-product{position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid #ead7df;border-radius:12px;background:#fff;box-shadow:0 3px 12px #780a3808;transition:box-shadow .28s,transform .28s,border-color .28s}
+#drawer-products .drawer-product:hover,#drawer-products .drawer-product:focus-within{border-color:#ce9aaf;box-shadow:0 10px 24px #780a3812;transform:translateY(-3px)}
+#drawer-products .drawer-product .product-media{isolation:isolate;background:#fff;overflow:hidden;aspect-ratio:1.2;height:auto;min-height:0;border-radius:0}
+#drawer-products .drawer-product .product-media-bg{opacity:.12}
+#drawer-products .drawer-product .product-media img{object-fit:contain;transition:transform .55s cubic-bezier(.22,.75,.22,1)}
+#drawer-products .drawer-product:hover .product-media img{transform:scale(1.045)}
+#drawer-products .drawer-product>div:last-child{display:flex;flex-direction:column;flex:1;padding:13px;gap:5px}
+#drawer-products .drawer-product .tag{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:#876776;margin:0}
+#drawer-products .drawer-product .product-name{font-size:14px;line-height:1.35;color:#351522;margin:3px 0 6px;min-height:2.7em;overflow-wrap:anywhere}
+#drawer-products .drawer-product .price-line{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#780a38;background:#f5e5ed;padding:8px 10px;border-radius:6px;margin:0;font-size:16px;font-weight:800;white-space:nowrap}
+#drawer-products .drawer-product .price-line span{color:#780a38;font-size:10px;font-weight:600;white-space:normal}
+#drawer-products .drawer-product .price-line.minor{background:#fff;border:1px solid #ead7df;color:#351522}
+#drawer-products .drawer-product .price-line.minor span{color:#765966}
+#drawer-products .drawer-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:auto;padding-top:9px}
+#drawer-products .drawer-actions button{min-width:0;border-radius:6px;padding:9px 5px;font-size:12px;transition:background .2s,filter .2s}
+#drawer-products .drawer-actions button:active{filter:brightness(.9)}
+#drawer-products .drawer-actions button:focus-visible,#drawer-products .product-share-icon:focus-visible{outline:2px solid #a5154d;outline-offset:2px}
+#drawer-products .drawer-product .product-share-icon{border:1px solid #ead7df;background:#fff;color:#780a38}
+}
+@media(prefers-reduced-motion:reduce){#drawer-products .drawer-product,#drawer-products .product-media img{transition:none!important;transform:none!important}}

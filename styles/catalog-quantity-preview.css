@@ -1,0 +1,17 @@
+/* P06 - original desktop-only quantity and variant controls */
+#detail-quantity[hidden]{display:none!important}
+@media(max-width:900px){#detail-quantity{display:none!important}}
+@media(min-width:901px){
+#product-detail-modal #detail-quantity{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding:7px 0;border-top:1px solid #ead7df}
+#product-detail-modal .quantity-copy{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:700;color:#351522}
+#product-detail-modal #detail-quantity-note{font-size:10px;font-weight:400;color:#876776}
+#product-detail-modal .quantity-stepper{display:grid;grid-template-columns:29px 38px 29px;align-items:center;overflow:hidden;border:1px solid #e3c6d3;border-radius:6px;background:white}
+#product-detail-modal .quantity-stepper button{display:grid;place-items:center;padding:0;height:30px;border:0;background:#faf0f5;color:#780a38;font-size:17px;cursor:pointer}
+#product-detail-modal .quantity-stepper button:disabled{opacity:.4;cursor:not-allowed}
+#product-detail-modal .quantity-stepper output{text-align:center;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+#product-detail-modal #detail-variants .ithiel-variant{background:#fff;color:#492339;border:1px solid #ead4df;border-radius:7px;transition:background .2s,border-color .2s}
+#product-detail-modal #detail-variants .ithiel-variant[aria-pressed=true]{background:#fff0f6;border:2px solid #a71958;color:#780a38}
+#product-detail-modal #detail-variants .ithiel-variant:disabled{opacity:.48}
+#product-detail-modal #detail-variants .ithiel-variant:disabled .ithiel-variant-name{text-decoration:line-through}
+#product-detail-modal #detail-variants .ithiel-variant small{font-size:9px}
+}

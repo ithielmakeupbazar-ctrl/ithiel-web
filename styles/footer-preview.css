@@ -1,0 +1,46 @@
+/* P10: footer, desktop preview only */
+.footer10{display:none}
+@media(min-width:901px){
+footer.ithiel-footer10{background:none!important;padding:0!important;margin:34px 0 0!important;color:inherit!important;text-align:left!important;border:0!important;display:block!important}
+.ithiel-footer10>.footer10-legacy{display:none!important}
+.ithiel-footer10 .footer10{--f-ink:#492b3c;--f-muted:#876778;--f-accent:#780a38;--f-surface:#fff9fb;--f-line:#ead7df;display:block;background:var(--f-surface);color:var(--f-ink);border:1px solid var(--f-line);border-radius:14px;padding:24px 25px 12px}
+html[data-theme=dark] .footer10,body[data-theme=dark] .footer10,body.dark .footer10,.footer10[data-theme=dark]{--f-ink:#f7e8ef;--f-muted:#d4b6c4;--f-accent:#f2c4da;--f-surface:#30212d;--f-line:#634152}
+.footer10-content{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr);gap:25px;align-items:start}
+.footer10-logo{display:inline-flex;gap:7px;align-items:center;color:var(--f-accent);text-decoration:none;font:400 37px/1 "DM Serif Display",Georgia,serif}
+.footer10-logo img{width:38px;height:38px;object-fit:contain}
+.footer10-brand p{margin:10px 0 8px;font-size:11px;color:var(--f-muted);line-height:1.5}
+.footer10-location{display:inline-flex;gap:5px;align-items:center;color:var(--f-muted);font-size:11px}
+.footer10 svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.footer10 h3{margin:2px 0 10px;font-size:12px;font-weight:700;color:var(--f-ink);line-height:1.25}
+.footer10-nav{display:grid;gap:7px}
+.footer10-nav h3{margin-bottom:3px}
+.footer10-nav a{font-size:12px;color:var(--f-muted);text-decoration:none;width:fit-content}
+.footer10-nav a:hover,.footer10-social a:hover{color:var(--f-accent);text-decoration:underline}
+.footer10-whatsapp{display:flex;align-items:center;gap:7px;width:fit-content;max-width:100%;padding:9px 12px;color:var(--f-accent);background:transparent;border:1px solid var(--f-line);border-radius:7px;text-decoration:none;font-size:11px;font-weight:700;transition:background .2s,border-color .2s}
+.footer10-whatsapp img{width:18px;height:18px}
+.footer10-whatsapp:hover{border-color:#9b4065;background:#9b406510}
+.footer10-social{display:flex;flex-wrap:wrap;gap:12px;margin-top:11px}
+.footer10-social a{display:inline-flex;align-items:center;gap:5px;color:var(--f-muted);font-size:11px;text-decoration:none}
+.footer10-bottom{border-top:1px solid var(--f-line);margin-top:20px;padding-top:12px;display:flex;align-items:center;justify-content:space-between;font-size:10px;color:var(--f-muted)}
+
+}
+@media(min-width:901px) and (max-width:1100px){.ithiel-footer10 .footer10{padding:19px 17px 12px}.footer10-content{gap:17px}.footer10-social{gap:7px}.footer10-whatsapp{padding:8px}}
+
+/* V3: restored three-column footer, aligned contact links */
+@media(min-width:901px){
+.footer10-content{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;align-items:stretch}
+.footer10-content>div,.footer10-content>nav{padding:0 20px;min-width:0}
+.footer10-content>.footer10-brand{padding-left:0;display:grid;justify-items:start;align-content:center;gap:5px}
+.footer10-brand p{margin:0 0 3px}
+.footer10-content>.footer10-nav{border-left:1px solid var(--f-line);justify-items:start;align-content:center;padding-left:27px}
+.footer10-content>.footer10-contact{border-left:1px solid var(--f-line);padding-right:0;display:grid;align-content:start;justify-items:stretch;gap:6px}
+.footer10-contact h3{margin:0 0 3px}
+.footer10-whatsapp,.footer10-social a{box-sizing:border-box;display:flex;align-items:center;justify-content:flex-start;gap:9px;width:100%;min-height:30px;padding:5px 10px;border:1px solid var(--f-line);border-radius:6px;color:var(--f-ink);font-size:11px;font-weight:600;text-decoration:none;background:transparent}
+.footer10-whatsapp img,.footer10-social svg{width:16px;height:16px;flex:0 0 16px}
+.footer10-social{display:grid;gap:6px;margin:0}
+.footer10-social a:hover,.footer10-whatsapp:hover{background:#9b406510;border-color:var(--f-accent);text-decoration:none}
+.footer10-bottom{margin-top:17px}
+}
+@media(min-width:901px) and (max-width:1100px){.footer10-content>div,.footer10-content>nav{padding-inline:14px}.footer10-content>.footer10-nav{padding-left:17px}}
+
+@media(min-width:901px){.footer10-whatsapp img{filter:brightness(0) saturate(100%) invert(61%) sepia(96%) saturate(434%) hue-rotate(87deg) brightness(91%) contrast(91%)}.footer10-bottom{justify-content:center}}

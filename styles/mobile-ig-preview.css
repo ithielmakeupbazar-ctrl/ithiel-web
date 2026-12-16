@@ -1,0 +1,38 @@
+/* Ithiel mobile navigation preview, desktop unchanged */
+.ig-head,.ig-categories,.ig-bottom,.ig-search{display:none}
+@media(max-width:900px){
+body{--ig-bg:#fffafb;--ig-card:#fff;--ig-ink:#351522;--ig-muted:#806777;--ig-line:#eadbe2;--ig-accent:#780a38;background:var(--ig-bg)!important;color:var(--ig-ink)!important;padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))!important}
+body[data-ig-theme=dark]{--ig-bg:#211720;--ig-card:#30212d;--ig-ink:#f6e7ef;--ig-muted:#d5b7c7;--ig-line:#604153;--ig-accent:#f1b9d4}
+#ithiel-approved-header{background:var(--ig-card)!important;border:0!important}
+#ithiel-approved-header .topbar,#ithiel-approved-header .ithiel-header-background,#ithiel-approved-header .header-utility-nav,#ithiel-categories{display:none!important}
+.ig-head{display:flex;align-items:center;justify-content:space-between;padding:10px 15px;background:var(--ig-card);border-bottom:1px solid var(--ig-line)}
+.ig-brand{display:flex;align-items:center;gap:6px;color:var(--ig-accent);font:31px/1 "DM Serif Display",Georgia,serif;text-decoration:none}.ig-brand img{width:30px;height:28px;object-fit:contain}
+.ig-actions{display:flex;align-items:center;gap:10px}.ig-head button,.ig-categories button,.ig-bottom button{border:0;background:transparent;color:var(--ig-ink);padding:0;font:inherit;cursor:pointer}
+.ig-head button{width:30px;height:34px;display:grid;place-items:center}
+.ig-head svg,.ig-bottom svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.ig-categories{display:flex;align-items:center;justify-content:space-around;gap:7px;overflow-x:auto;padding:12px 10px 10px;background:var(--ig-card);border-bottom:1px solid var(--ig-line)}
+.ig-categories button{display:grid;justify-items:center;gap:5px;flex:0 0 65px;font-size:10px;font-weight:600}.ig-categories img{width:57px;height:57px;object-fit:cover;border:2px solid var(--ig-card);border-radius:50%;outline:1.5px solid #bb7296}.ig-categories button[aria-pressed=true] img{outline:2px solid var(--ig-accent)}
+main{width:min(calc(100% - 22px),560px)!important;margin:0 auto!important;padding-top:12px!important}
+#latest-grid,#drawer-products{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+#latest-grid .card,#drawer-products .drawer-product{display:flex!important;flex-direction:column;min-width:0;background:var(--ig-card)!important;border:1px solid var(--ig-line)!important;border-radius:11px!important;overflow:hidden;box-shadow:none!important}
+#latest-grid .product-media,#drawer-products .product-media{height:clamp(200px,64vw,300px)!important;min-height:0!important;aspect-ratio:auto!important;background:white!important;position:relative}
+#latest-grid .product-media img,#drawer-products .product-media img{width:100%;height:100%;object-fit:contain!important;padding:7px!important}
+#latest-grid .card>div:last-child,#drawer-products .drawer-product>div:last-child{min-width:0;padding:9px 11px!important;display:flex!important;flex-direction:column;gap:5px}
+#latest-grid .product-name,#drawer-products .product-name{font-size:15px!important;line-height:1.25!important;margin:0!important;color:var(--ig-ink)!important}
+#latest-grid .tag,#drawer-products .tag{display:none!important}
+#latest-grid .price-line,#drawer-products .price-line{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:3px 0!important;margin:0!important;background:none!important;border:0!important;color:var(--ig-accent)!important;font-size:15px!important;font-weight:700}
+#latest-grid .price-line.minor,#drawer-products .price-line.minor{color:var(--ig-ink)!important}
+#latest-grid .price-line span,#drawer-products .price-line span{color:var(--ig-muted)!important;font-size:11px!important}
+#latest-grid .drawer-actions,#drawer-products .drawer-actions{display:grid!important;grid-template-columns:1fr 1fr;gap:6px}
+#latest-grid .drawer-actions button,#drawer-products .drawer-actions button{font-size:12px!important;padding:8px!important;min-height:36px!important;border-radius:7px!important}
+#bazar>.catalogs,#bazar>.ithiel-showcase-head{display:none!important}
+.ig-bottom{position:fixed;bottom:0;left:0;right:0;z-index:90;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;background:var(--ig-card);border-top:1px solid var(--ig-line);padding:7px 5px calc(7px + env(safe-area-inset-bottom,0px))}
+.ig-bottom button{display:grid;justify-items:center;gap:4px;font-size:10px;min-height:43px;position:relative}.ig-bottom button.active{color:var(--ig-accent);font-weight:700}.ig-bottom button.active svg{stroke-width:2.3}
+.ig-count{position:absolute;top:-3px;left:calc(50% + 7px);background:#780a38;color:white;border-radius:10px;min-width:15px;padding:1px 4px;font-size:9px;line-height:13px}
+body>.cart-button,.scroll-top,.polish-float{display:none!important}
+.ig-search{display:block;position:fixed;z-index:100;inset:0 0 auto;padding:13px;background:var(--ig-card);border-bottom:1px solid var(--ig-line);box-shadow:0 12px 35px #35152222}
+.ig-search[hidden]{display:none!important}.ig-search form{display:flex;gap:6px}.ig-search input{min-width:0;flex:1;padding:10px;border:1px solid var(--ig-line);border-radius:8px;background:var(--ig-bg);color:var(--ig-ink);font:inherit}.ig-search button{padding:8px;border:1px solid var(--ig-line);border-radius:8px;background:var(--ig-card);color:var(--ig-ink)}
+}
+@media(min-width:901px){.ig-search{display:none!important}}
+@media(max-width:900px){#ithiel-approved-header{display:block!important}body>header:not(.ig-head){display:none!important}#ithiel-approved-header .ig-head{display:flex!important}#ithiel-approved-header .ig-categories{display:flex!important}}
+@media(max-width:900px){#ithiel-approved-header{min-height:0!important;height:auto!important}#ithiel-approved-header .ig-categories button,.ig-bottom button{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important}#ithiel-approved-header .ig-categories button{flex:1 1 0;min-width:0;font-size:10px}#ithiel-approved-header .ig-categories img{width:56px;height:56px}#latest-grid{margin-top:12px!important}}

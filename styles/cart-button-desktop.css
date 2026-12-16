@@ -1,0 +1,13 @@
+
+/* Desktop floating order control matches share / scroll-to-top controls. */
+.cart-button .cart-icon-desktop{display:none}
+@media(min-width:901px){
+body .cart-button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:0!important;width:auto;height:36px;min-height:36px;padding:0 9px 0 10px!important;border:1px solid #d9b6c6;border-radius:9px;background:#fff9fc;color:#780a38;box-shadow:0 3px 12px #35152218;font:700 11px/1 "DM Sans",Arial,sans-serif;transition:background .2s,color .2s,transform .25s}
+body .cart-button .cart-icon-mobile{display:none}
+body .cart-button .cart-icon-desktop{display:block;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+body .cart-button span{box-sizing:border-box;min-width:18px;height:18px;padding:0 4px;margin:0;border-radius:5px;background:#f1dce6;color:#780a38;font:700 10px/1 "DM Sans",Arial,sans-serif}
+body .cart-button:hover{background:#780a38;color:white;transform:translateY(-3px);box-shadow:0 5px 12px #780a3829}
+body .cart-button:hover span{background:#fff;color:#780a38}
+body .cart-button:focus-visible{outline:2px solid #b91658;outline-offset:3px}
+}
+@media(prefers-reduced-motion:reduce){body .cart-button{transition:none!important;transform:none!important}}
