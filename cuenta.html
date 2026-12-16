@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Cuenta opcional y perfil simple de clientes de Ithiel Bazar y Makeup.">
-  <title>Mi cuenta | Ithiel</title>
+  <title>Mi cuenta | Ithiel · Preview P09</title>
   <style>
 :root {
   --focus: #ff9fc2;
@@ -112,26 +112,26 @@ main>section>p{text-align:center!important}
 form{gap:10px!important}.row{gap:10px!important}
 textarea{min-height:70px!important}
 @media(max-width:600px){body{padding:64px 12px 18px!important}.account-brand{top:16px}main{padding:22px!important;border-radius:20px!important}main h1{font-size:34px!important}}
-</style></head>
-<body>
-  <div class="account-brand">ITHIEL</div>
+</style><link rel="stylesheet" href="styles/account-preview.css?v=1"><link rel="stylesheet" href="styles/mobile-account-preview.css?v=2"></head>
+<body><div class="ma-head"><a class="ma-brand" href="index.html"><img src="assets/ithiel-approved/ithiel-lotus.svg" alt="">ithiel</a><button id="ma-theme" class="ma-theme" type="button" aria-label="Cambiar tema" aria-pressed="false"><span class="ma-mode ma-mode-light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg></span><span class="ma-mode ma-mode-dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A9 9 0 0 1 10 4a9 9 0 1 0 10 10Z"/></svg></span></button></div>
+  <div class="account-brand">ITHIEL</div><aside class="account09-brand"><a href="index.html" class="account09-logo"><img src="assets/ithiel-lotus.svg" alt=""><span>ithiel</span></a><div class="account09-brand-copy"><span>BAZAR · MAKEUP · LENCERÍA · BLANQUERÍA</span><h2>Tu espacio<br>en Ithiel.</h2><p>Comprá a tu ritmo. Accedé a tu historial y al beneficio mayorista.</p></div><div class="account09-brand-benefits"><span><svg viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></svg> Beneficios mayoristas</span><span><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 9h8M8 13h8"/></svg> Historial de pedidos</span></div></aside>
   <main>
-    <a class="back" href="/">Catálogo</a>
+    <a class="back" href="index.html">← Catálogo</a><div class="account09-demo" id="account09-demo" hidden>Vista demostrativa · datos ficticios, sin operaciones reales.</div>
     <section id="access-view">
-      <h1>MI CUENTA</h1>
-      <p>Ingresá para guardar y actualizar tus datos. Comprar desde el catálogo sigue siendo opcional.</p>
+      <h1 id="account09-access-title">Iniciá sesión</h1>
+      <p id="account09-intro">Consultá tus pedidos y tu beneficio mayorista.</p>
       <button id="google-login" class="google" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.23c0-.71-.06-1.23-.2-1.77H12v3.37h5.52c-.11.84-.7 2.1-2.01 2.95l-.02.11 2.92 2.26.2.02c1.84-1.7 2.99-4.2 2.99-6.94Z"/><path fill="#34A853" d="M12 22c2.7 0 4.97-.89 6.63-2.42l-3.16-2.4c-.85.59-1.99 1-3.47 1-2.65 0-4.9-1.74-5.7-4.16l-.1.01-3.03 2.35-.03.1A10 10 0 0 0 12 22Z"/><path fill="#FBBC05" d="M6.3 14.02A5.98 5.98 0 0 1 5.98 12c0-.7.12-1.37.31-2.02v-.13L3.23 7.47l-.1.05A10 10 0 0 0 2 12c0 1.61.38 3.14 1.13 4.47l3.17-2.45Z"/><path fill="#EA4335" d="M12 5.82c1.87 0 3.13.8 3.85 1.47l2.81-2.74C16.96 2.96 14.7 2 12 2a10 10 0 0 0-8.87 5.47l3.16 2.51C7.1 7.56 9.35 5.82 12 5.82Z"/></svg>Continuar con Google</button>
       <form id="email-form">
         <label>Email<input id="email" type="email" autocomplete="email" required></label>
-        <label>Contraseña<input id="password" type="password" autocomplete="current-password" minlength="6" required></label>
-        <div class="row"><button type="submit">Ingresar</button><button id="signup" class="secondary" type="button">Crear cuenta</button></div>
+        <label>Contraseña<div class="account09-password-wrap"><input id="password" type="password" autocomplete="current-password" minlength="6" required><button class="account09-password-toggle" type="button" aria-label="Mostrar contraseña"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></label><a class="account09-forgot" id="account09-forgot" href="#">Olvidé mi contraseña</a>
+        <div class="row"><button id="account09-submit" type="submit">Ingresar</button><button id="signup" class="secondary" type="button">Crear cuenta</button></div><div class="account09-switch"><span id="account09-switch-text">¿No tenés cuenta?</span><a id="account09-switch-link" href="?modo=registro">Registrate</a></div>
       </form>
       <p id="access-message" class="message" aria-live="polite"></p>
     </section>
 
     <section id="profile-view" hidden>
-      <h1>MI PERFIL</h1>
-      <p class="account-email" id="account-email"></p>
+      <h1>Mi cuenta</h1>
+      <p class="account-email" id="account-email"></p><div class="account09-wholesale" id="account09-wholesale" data-status="loading"><div class="account09-wholesale-main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8zM9 8a3 3 0 0 1 6 0"/></svg><div><span>COMPRA MAYORISTA</span><strong id="account09-state">Verificando historial…</strong><small id="account09-minimum"></small></div></div><div class="account09-expiry"><strong id="account09-days"></strong><small id="account09-expiry-label"></small></div></div>
       <button id="edit-profile" class="secondary" type="button">Editar datos de compra</button>
       <form id="profile-form" hidden>
         <label>Nombre y apellido<input id="full-name" maxlength="100" autocomplete="name" required></label>
@@ -169,9 +169,46 @@ textarea{min-height:70px!important}
     const orderMoney=value=>`$${Math.round(Number(value)||0).toLocaleString("es-AR")}`;
     const accountEscape=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
     async function loadOrders(){const list=document.querySelector("#orders-list");try{const result=await profileRequest({action:"getOrders"});const orders=result.data||[];list.innerHTML=orders.length?orders.map(order=>`<article class="account-order"><div><strong>#${accountEscape(order.order_number)}</strong><span>${new Date(order.created_at).toLocaleDateString("es-AR")}</span></div><div><b>${orderMoney(order.total)}</b><span>${accountEscape(orderStatus[order.status]||order.status)}</span></div><small>${(order.order_items||[]).map(item=>`${Number(item.quantity)||0} x ${accountEscape(item.product_name)}${item.variant_name?` (${accountEscape(item.variant_name)})`:""}`).join(" · ")}</small></article>`).join(""):"<p class=\"message\">Todavía no tenés pedidos registrados.</p>"}catch(error){list.innerHTML=`<p class="message is-error">${accountEscape(error.message)}</p>`}}
-    async function showProfile(session){accessView.hidden=true;profileView.hidden=false;document.querySelector("#account-email").textContent=`✓ ${session.user.email||"Cuenta conectada"}`;applyProfile(session,null);await loadOrders();}
+    async function showProfile(session){accessView.hidden=true;profileView.hidden=false;document.querySelector("#account-email").textContent=`✓ ${session.user.email||"Cuenta conectada"}`;applyProfile(session,null);await Promise.all([loadOrders(),loadWholesaleStatus()]);}
+
+    const query09=new URLSearchParams(location.search);
+    const demo09=null;
+    let registration09=query09.get("modo")==="registro";
+    function updateAccountMode(){
+      document.querySelector("#account09-access-title").textContent=registration09?"Creá tu cuenta":"Iniciá sesión";
+      document.querySelector("#account09-intro").textContent=registration09?"Registrá tus compras y conservá tu beneficio mayorista.":"Consultá tus pedidos y tu beneficio mayorista.";
+      document.querySelector("#account09-submit").textContent=registration09?"Crear cuenta":"Ingresar";
+      document.querySelector("#account09-switch-text").textContent=registration09?"¿Ya tenés cuenta?":"¿No tenés cuenta?";
+      const link=document.querySelector("#account09-switch-link");link.textContent=registration09?"Iniciá sesión":"Registrate";link.href=registration09?"?modo=ingreso":"?modo=registro";
+      document.querySelector("#account09-forgot").hidden=registration09;
+      document.querySelector("#password").autocomplete=registration09?"new-password":"current-password";
+    }
+    updateAccountMode();
+    document.querySelector("#account09-switch-link").addEventListener("click",e=>{e.preventDefault();registration09=!registration09;updateAccountMode();message(accessMessage,"")});
+    document.querySelector(".account09-password-toggle").addEventListener("click",e=>{const p=document.querySelector("#password");p.type=p.type==="password"?"text":"password";e.currentTarget.setAttribute("aria-label",p.type==="password"?"Mostrar contraseña":"Ocultar contraseña")});
+    document.querySelector("#account09-forgot").addEventListener("click",async e=>{e.preventDefault();const email=document.querySelector("#email").value.trim();if(!email)return message(accessMessage,"Ingresá tu email.","#a25119");const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:location.origin+"/cuenta"});message(accessMessage,error?"No se pudo enviar el correo.":"Si tu cuenta existe, recibirás las instrucciones.",error?"#a25119":"#16804b")});
+    function paintWholesale09(status,days){
+      const el=document.querySelector("#account09-wholesale");
+      const values={first:["Primera compra","$30.000 o 15 unidades"],returning:["Beneficio vigente","$10.000 o 10 unidades"],expired:["Beneficio vencido","Renová con $30.000 o 15 unidades"],pending:["Historial a confirmar","Mínimo inicial provisional: $30.000 o 15 unidades"]};
+      const v=values[status]||values.pending;el.dataset.status=status;
+      document.querySelector("#account09-state").textContent=v[0];
+      document.querySelector("#account09-minimum").textContent=v[1];
+      document.querySelector("#account09-days").textContent=status==="returning"&&Number.isInteger(days)?String(days):"";
+      document.querySelector("#account09-expiry-label").textContent=status==="returning"&&Number.isInteger(days)?(days===1?"día restante":"días restantes"):"";
+    }
+    async function loadWholesaleStatus(){
+      try{const r=await profileRequest({action:"getWholesaleStatus"});if(["first","returning","expired"].includes(r?.data?.status)){paintWholesale09(r.data.status,r.data.daysRemaining);return}}catch{}
+      try{const r=await profileRequest({action:"getOrders"});if(Array.isArray(r.data)&&r.data.length<50&&!r.data.some(o=>o.status==="completed"&&o.purchase_type==="wholesale")){paintWholesale09("first");return}}catch{}
+      paintWholesale09("pending");
+    }
+    function showDemo09(){
+      document.body.dataset.accountDemo=demo09;document.querySelector("#account09-demo").hidden=false;accessView.hidden=true;profileView.hidden=false;document.querySelector("#account-email").textContent="cliente@example.test";
+      paintWholesale09(demo09,18);document.querySelector("#orders-list").innerHTML=demo09==="first"?'<p class="message">Todavía no tenés pedidos registrados.</p>':'<article class="account-order"><div><strong>Pedido de ejemplo</strong><span>Compra mayorista</span></div><div><b>$34.000</b><span>Completado</span></div><small>Productos combinados · 15 unidades</small></article>';
+      profileView.addEventListener("click",e=>{if(e.target.closest("button")){e.preventDefault();e.stopImmediatePropagation()}},true);
+    }
+
     document.querySelector("#google-login").addEventListener("click",async()=>{message(accessMessage,"Abriendo Google…");const {data,error}=await supabase.auth.signInWithOAuth({provider:"google",options:{redirectTo:`${location.origin}/cuenta`}});if(error)return message(accessMessage,"No se pudo iniciar con Google.","#a25119");if(data?.url)location.assign(data.url);});
-    document.querySelector("#email-form").addEventListener("submit",async(e)=>{e.preventDefault();message(accessMessage,"Ingresando…");const {error}=await supabase.auth.signInWithPassword({email:document.querySelector("#email").value.trim(),password:document.querySelector("#password").value});if(error)message(accessMessage,"Email o contraseña incorrectos.","#a25119");});
+    document.querySelector("#email-form").addEventListener("submit",async(e)=>{e.preventDefault();if(registration09){document.querySelector("#signup").click();return}message(accessMessage,"Ingresando…");const {error}=await supabase.auth.signInWithPassword({email:document.querySelector("#email").value.trim(),password:document.querySelector("#password").value});if(error)message(accessMessage,"Email o contraseña incorrectos.","#a25119");});
     document.querySelector("#signup").addEventListener("click",async()=>{const email=document.querySelector("#email").value.trim(),password=document.querySelector("#password").value;if(!email||password.length<6)return message(accessMessage,"Ingresá email y una contraseña de al menos 6 caracteres.","#a25119");message(accessMessage,"Creando cuenta…");const {data,error}=await supabase.auth.signUp({email,password,options:{emailRedirectTo:`${location.origin}/cuenta`}});if(error)return message(accessMessage,error.message,"#a25119");message(accessMessage,data.session?"Cuenta creada. Completá tu perfil.":"Cuenta creada. Revisá tu email para confirmarla.","#16804b");});
     document.querySelector("#edit-profile").addEventListener("click",async()=>{const button=document.querySelector("#edit-profile");button.hidden=true;document.querySelector("#profile-form").hidden=false;message(profileMessage,"Cargando datos…");try{const {data:{session}}=await supabase.auth.getSession();const result=await profileRequest({action:"getProfile"});applyProfile(session,result.data);message(profileMessage,"");}catch(error){message(profileMessage,"Podés completar tus datos y guardarlos.","#a25119");}});
     document.querySelector("#profile-form").addEventListener("submit",async(e)=>{e.preventDefault();message(profileMessage,"Guardando…");try{await profileRequest({fullName:document.querySelector("#full-name").value.trim(),phone:document.querySelector("#phone").value,address:document.querySelector("#address").value.trim(),whatsappOptIn:document.querySelector("#optin").checked,website:""});message(profileMessage,"Cambios guardados.","#16804b");}catch(error){message(profileMessage,error.message,"#a25119");}});
@@ -179,14 +216,8 @@ textarea{min-height:70px!important}
     document.querySelector("#change-password").addEventListener("click",async()=>{const {data:{session}}=await supabase.auth.getSession();const {error}=await supabase.auth.resetPasswordForEmail(session.user.email,{redirectTo:`${location.origin}/cuenta`});message(profileMessage,error?error.message:"Te enviamos un email para cambiar tu contraseña.",error?"#a25119":"#16804b");});
     document.querySelector("#password-form").addEventListener("submit",async(e)=>{e.preventDefault();const password=document.querySelector("#new-password").value;const {error}=await supabase.auth.updateUser({password});message(profileMessage,error?error.message:"Contraseña actualizada.",error?"#a25119":"#16804b");if(!error){document.querySelector("#new-password").value="";document.querySelector("#password-form").hidden=true;}});
     document.querySelector("#logout").addEventListener("click",async()=>{await supabase.auth.signOut();location.reload();});
-    supabase.auth.getSession().then(({data:{session}})=>{if(session)showProfile(session);});
-    supabase.auth.onAuthStateChange((event,session)=>{if(session){showProfile(session);if(event==="PASSWORD_RECOVERY"){document.querySelector("#password-form").hidden=false;message(profileMessage,"Elegí tu nueva contraseña.");}}});
+    if(demo09)showDemo09();else supabase.auth.getSession().then(({data:{session}})=>{if(session)showProfile(session);});
+    supabase.auth.onAuthStateChange((event,session)=>{if(!demo09&&session){setTimeout(()=>showProfile(session),0);if(event==="PASSWORD_RECOVERY"){document.querySelector("#password-form").hidden=false;message(profileMessage,"Elegí tu nueva contraseña.");}}});
   </script>
-</body>
+<nav class="ma-nav" aria-label="Navegación móvil"><a href="index.html?nav=home" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v11h-6v-7H9v7H3z"/></svg>Inicio</a><a href="index.html?nav=search" ><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>Buscar</a><a href="index.html?nav=catalog" ><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Catálogo</a><a href="index.html?nav=cart" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l3 12h11l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>Mi pedido</a><a href="cuenta.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg>Cuenta</a></nav><script>document.body.dataset.igTheme=sessionStorage.getItem("ithiel-mobile-theme")||"light";document.querySelector("#ma-theme").setAttribute("aria-pressed",String(document.body.dataset.igTheme==="dark"));document.querySelector("#ma-theme").onclick=()=>{const t=document.body.dataset.igTheme==="dark"?"light":"dark";document.body.dataset.igTheme=t;sessionStorage.setItem("ithiel-mobile-theme",t);document.querySelector("#ma-theme").setAttribute("aria-pressed",String(t==="dark"))};</script></body>
 </html>
-
-
-
-
-
-
